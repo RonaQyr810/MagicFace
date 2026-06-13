@@ -1,0 +1,22 @@
+{
+  "_description": "Odometry / TrackerOdometry defaults aligned with vision::tracker::OdometryTracker::Options (C++). iPhone baseline; edit here to tune iPhone without changing code.",
+  "GridWidth": 20,
+  "GridHeight": 16,
+  "MinRelativeDistance": 0.1,
+  "InitTrackFirstFrame": false,
+  "InitPixelNoise": 1.0,
+  "InitSigma": 4.0,
+  "InitMaxAge": 100,
+  "InitDepthVarianceThreshold": 0.001,
+  "MinScore": 2.0,
+  "MinNumPointsThreshold": 60,
+  "MinKeyframeInterval": 2,
+  "MaxKeyframeInterval": 0,
+  "SearchLastN": 10,
+  "BundleAdjustLastNKeyframes": 10,
+  "ReprojThreshold": 4.0,
+  "TrackerPixelNoise": 1.0,
+  "BundleAdjustPixelNoise": 1.0,
+  "MinNumBundleAdjustKeyframes": 7,
+  "DepthType": "stereo_depthmap"
+}

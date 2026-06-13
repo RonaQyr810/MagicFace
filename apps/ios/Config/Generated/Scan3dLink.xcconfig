@@ -1,0 +1,1 @@
+OTHER_LDFLAGS = $(inherited) -framework huaga_scan3d -framework huaga_tao -lc++

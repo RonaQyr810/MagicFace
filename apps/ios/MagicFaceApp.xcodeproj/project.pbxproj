@@ -1,0 +1,610 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0439BB483613EE20775E3088 /* MagicFaceScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529B033FD62F2FDA8195D1D8 /* MagicFaceScanView.swift */; };
+		0602425298DA951411D36804 /* MagicFaceRegisterSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B913C0D71457C11866B52371 /* MagicFaceRegisterSuccessView.swift */; };
+		062A3BCF5AC39AB167CAC5A2 /* MagicFaceTrackerDeviceDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B07A0436918AAB87450BE8 /* MagicFaceTrackerDeviceDefaults.swift */; };
+		0872E0879AEEE5AA3126BC8D /* MagicFaceAnnotatedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9EA82539C21A31F1B205845 /* MagicFaceAnnotatedImageView.swift */; };
+		1AC8425496F4C9D239C496CA /* MagicFaceScanBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F13D70F059E1A9E57DCA4F8 /* MagicFaceScanBootstrap.swift */; };
+		1B87579E530B7237FDD676BB /* KeychainTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58BB204F65198EB611B56C86 /* KeychainTokenStore.swift */; };
+		2CF22038B5DC90C7B2CF200D /* YanzhichengAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0273ACC785AC299806FC7EB6 /* YanzhichengAPIClient.swift */; };
+		2D4A702A7BF92D4FC1912B3F /* privacy-policy.html in Resources */ = {isa = PBXBuildFile; fileRef = 76E94902EF0828C9481A6F36 /* privacy-policy.html */; };
+		2D73FC70CF28FBD93533D531 /* MagicFaceAstroUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911A7D68DECDAD053997F861 /* MagicFaceAstroUI.swift */; };
+		2F1B342FC0B0D215D2A9F288 /* tracker_defaults_iphone.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D90BA4F0D20E87A5AB12901 /* tracker_defaults_iphone.json */; };
+		3C52A2AC3581283F215DCDE1 /* MagicFacePersonalProfileAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD603E4DC2CBD1C6AC69FDC /* MagicFacePersonalProfileAnalysis.swift */; };
+		405FEBA537FD60949F75DC0E /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = C3A2FF9A3B6EA9336528C9D5 /* README.md */; };
+		464436E673B5850765732D2D /* MagicFaceUserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575108C78922DAD844A16F74 /* MagicFaceUserProfile.swift */; };
+		47CE9EDC15803A7A6C3E5F01 /* MagicFacePolicyViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C3C56C338F7C4080F89D70 /* MagicFacePolicyViews.swift */; };
+		4B5C0029C225DE9668CFAFAC /* MagicFaceHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12DD410E4A2CBB042901FF6B /* MagicFaceHomeView.swift */; };
+		4D93C6664151092E46FA4F9D /* MagicFaceBloodTypeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06B783428ACD17132DCC62F /* MagicFaceBloodTypeEngine.swift */; };
+		50DA21EC5456346F7B5D9A97 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D76BB8486979E03A3DE50A /* AppEnvironment.swift */; };
+		52939121198D5384E092F430 /* MagicFaceReportHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F1F0C6126C55EADE639496 /* MagicFaceReportHistoryView.swift */; };
+		5D37A7FD4B1877B4458302AB /* MagicFaceProfileSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39B68C9541DE50C0938DE614 /* MagicFaceProfileSetupView.swift */; };
+		5D93ECD0C031B1E1CE7E00C7 /* MagicFaceBrandTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCF5AF43E1BF60F5BB68DC4 /* MagicFaceBrandTitle.swift */; };
+		625559794401B6E50C710D16 /* MagicFaceReportHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E525389AE23F4068E4DE4FDE /* MagicFaceReportHistoryStore.swift */; };
+		6ADED8A520F104071EE11130 /* MagicFaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4693A37F5E7B475CA079B238 /* MagicFaceTheme.swift */; };
+		6FB57E668E9F0B7637D8A4C8 /* MagicFaceCloudAuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FD14F5C3F415F8625C8539 /* MagicFaceCloudAuthStore.swift */; };
+		6FCFE62C4014F99ADE7D2444 /* huaga_scan3d.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC003A85C8D2DE8ABF898226 /* huaga_scan3d.framework */; };
+		75FC2F72BD9B25C9292DF4FC /* MagicFaceLocalDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7841B1B8F2A1AC463D571A4B /* MagicFaceLocalDemo.swift */; };
+		7C72DA9320A9E366060C9FFB /* MagicFaceLocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994062780E2F36893F70921E /* MagicFaceLocationService.swift */; };
+		7D99359B92A086CE3C674126 /* MagicFaceAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 722D634DD833FDFAE29586C4 /* MagicFaceAPIClient.swift */; };
+		7E3AFA91552BAD4DA72309DA /* MagicFaceRegionPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24374D18D913362ADAE0CBA8 /* MagicFaceRegionPickerView.swift */; };
+		7EB518AC7447546E3407C9BB /* MagicFaceBloodType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF8C768D00559DE238EF6AB /* MagicFaceBloodType.swift */; };
+		84BB6A94B0419D91D6BCB350 /* MagicFaceSharedScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FE91C3528D03E96EEA2DB61 /* MagicFaceSharedScanStore.swift */; };
+		8AB50954AB76DCC4B921D9F2 /* user-agreement.html in Resources */ = {isa = PBXBuildFile; fileRef = 8743CEC49DFAEBDBDC38D702 /* user-agreement.html */; };
+		912F04110838E93138AA9417 /* MagicFaceMatchHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E9E678D568922707A7F45A /* MagicFaceMatchHistoryView.swift */; };
+		933C23A90F6C60F5B8136C03 /* MagicFaceMainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D348599FF64BF5E173619B5C /* MagicFaceMainTabView.swift */; };
+		9751538CE67E8F4F9BC75F28 /* MagicFaceCompatibilityFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 256D67C3789024795F561DFC /* MagicFaceCompatibilityFlowView.swift */; };
+		9D99FCD15342BA53F73353F6 /* YanzhichengClientSecrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 61D3B24154D76C3D2B1D6988 /* YanzhichengClientSecrets.plist */; };
+		A0253C210B1F5E7A59EF07E2 /* APIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F3F1FC254729FF08BEB789 /* APIConfig.swift */; };
+		A6229FB1A17D0B1F3E564D8D /* MagicFaceBrandLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CBF0A7050521528398E6E3 /* MagicFaceBrandLogo.swift */; };
+		ABC6DFE7D7BA1980A24A3B09 /* MagicFaceSmsAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A132E4EC4102B6EE445BB97 /* MagicFaceSmsAuthView.swift */; };
+		AF4CEB986D5BE697FC64D013 /* huaga_scan3d.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = EC003A85C8D2DE8ABF898226 /* huaga_scan3d.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B1634F5E4CDF92FE27F54AD3 /* MagicFaceSingleReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0828E298C1841A95EA1F6D30 /* MagicFaceSingleReportView.swift */; };
+		B5B8CC593F130C63BB4BB6D9 /* MagicFaceAppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F8E432E0227754CEE392DF /* MagicFaceAppEntry.swift */; };
+		B741927F77F22265A661D1CE /* MagicFaceRegionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F132A1400659925B2BB23994 /* MagicFaceRegionData.swift */; };
+		B87D5F1E983313C7823CFB8F /* MagicFaceSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB8B107868433830E987CDB /* MagicFaceSplashView.swift */; };
+		C3FF7A2A37682D729FCB1A08 /* MagicFaceCloudAuthBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E849539CB920FA99D6CA4989 /* MagicFaceCloudAuthBridge.swift */; };
+		C476CA4346223AA8AE863F5F /* tracker_defaults_ipad.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D1654AB3D808C525DAB8A58 /* tracker_defaults_ipad.json */; };
+		C7528259732EEA72A9A80D6C /* MagicFaceAstroEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C22E97CB9A45489AFE76D9 /* MagicFaceAstroEngine.swift */; };
+		C7D4ECF5A7F8096147F7FFA7 /* MagicFaceCompatibilityEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9717CFF86AECEBB4ED7C37 /* MagicFaceCompatibilityEngine.swift */; };
+		CDACAB906FC9536507C8EB9D /* huaga_tao.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5ADD494093C17E888FF7FD08 /* huaga_tao.framework */; };
+		D11F082EF048201156BC3BF6 /* MagicFaceLocalInviteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2F58E7B999F6FEF674980F /* MagicFaceLocalInviteStore.swift */; };
+		D46103E543640604F2D2D42C /* face_landmarker.task in Resources */ = {isa = PBXBuildFile; fileRef = DE177406F51F7636A2B6749D /* face_landmarker.task */; };
+		D6A0B2B5F37AFCEEE385184D /* YanzhichengAPIModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B02B162C198D30BBBCC94A71 /* YanzhichengAPIModels.swift */; };
+		DD85250E575C5E8FA42BC3FE /* huaga_tao.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5ADD494093C17E888FF7FD08 /* huaga_tao.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		DE0A726206C9737E8AFD877A /* MagicFaceScanTipsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 428F8D528CA4A99AF8BEBA51 /* MagicFaceScanTipsViews.swift */; };
+		EF456BCB8837CB79B4271E47 /* MagicFaceMatchHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359DBF72EFF543273EAF5BCA /* MagicFaceMatchHistoryStore.swift */; };
+		F738229DDA431745AE62132F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB06B1A78399C33A8460FE45 /* Assets.xcassets */; };
+		FAF91D42CAEB9882B08666F9 /* MagicFaceSplashProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0BCAC23DE5612C5B8B27CC7 /* MagicFaceSplashProgressBar.swift */; };
+		FFBAA1316F8A00E9119B5359 /* MagicFaceAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D196CA9F10AA065AD229DE /* MagicFaceAuthView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		642DDC420B32A2A2C94117AE /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				DD85250E575C5E8FA42BC3FE /* huaga_tao.framework in Embed Frameworks */,
+				AF4CEB986D5BE697FC64D013 /* huaga_scan3d.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0273ACC785AC299806FC7EB6 /* YanzhichengAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YanzhichengAPIClient.swift; sourceTree = "<group>"; };
+		05E9E678D568922707A7F45A /* MagicFaceMatchHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceMatchHistoryView.swift; sourceTree = "<group>"; };
+		0828E298C1841A95EA1F6D30 /* MagicFaceSingleReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceSingleReportView.swift; sourceTree = "<group>"; };
+		0CCF5AF43E1BF60F5BB68DC4 /* MagicFaceBrandTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceBrandTitle.swift; sourceTree = "<group>"; };
+		0F13D70F059E1A9E57DCA4F8 /* MagicFaceScanBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceScanBootstrap.swift; sourceTree = "<group>"; };
+		12DD410E4A2CBB042901FF6B /* MagicFaceHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceHomeView.swift; sourceTree = "<group>"; };
+		1D90BA4F0D20E87A5AB12901 /* tracker_defaults_iphone.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tracker_defaults_iphone.json; sourceTree = "<group>"; };
+		24374D18D913362ADAE0CBA8 /* MagicFaceRegionPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceRegionPickerView.swift; sourceTree = "<group>"; };
+		256D67C3789024795F561DFC /* MagicFaceCompatibilityFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceCompatibilityFlowView.swift; sourceTree = "<group>"; };
+		359DBF72EFF543273EAF5BCA /* MagicFaceMatchHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceMatchHistoryStore.swift; sourceTree = "<group>"; };
+		39B68C9541DE50C0938DE614 /* MagicFaceProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceProfileSetupView.swift; sourceTree = "<group>"; };
+		3CD603E4DC2CBD1C6AC69FDC /* MagicFacePersonalProfileAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFacePersonalProfileAnalysis.swift; sourceTree = "<group>"; };
+		428F8D528CA4A99AF8BEBA51 /* MagicFaceScanTipsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceScanTipsViews.swift; sourceTree = "<group>"; };
+		4693A37F5E7B475CA079B238 /* MagicFaceTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceTheme.swift; sourceTree = "<group>"; };
+		4AA40F05C80D7EB602E5477E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4D1654AB3D808C525DAB8A58 /* tracker_defaults_ipad.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tracker_defaults_ipad.json; sourceTree = "<group>"; };
+		529B033FD62F2FDA8195D1D8 /* MagicFaceScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceScanView.swift; sourceTree = "<group>"; };
+		56F1F0C6126C55EADE639496 /* MagicFaceReportHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceReportHistoryView.swift; sourceTree = "<group>"; };
+		575108C78922DAD844A16F74 /* MagicFaceUserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceUserProfile.swift; sourceTree = "<group>"; };
+		58BB204F65198EB611B56C86 /* KeychainTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTokenStore.swift; sourceTree = "<group>"; };
+		58CBF0A7050521528398E6E3 /* MagicFaceBrandLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceBrandLogo.swift; sourceTree = "<group>"; };
+		59B07A0436918AAB87450BE8 /* MagicFaceTrackerDeviceDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceTrackerDeviceDefaults.swift; sourceTree = "<group>"; };
+		5A132E4EC4102B6EE445BB97 /* MagicFaceSmsAuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceSmsAuthView.swift; sourceTree = "<group>"; };
+		5ADD494093C17E888FF7FD08 /* huaga_tao.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = huaga_tao.framework; path = Vendor/Frameworks/huaga_tao.framework; sourceTree = "<group>"; };
+		5FB8B107868433830E987CDB /* MagicFaceSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceSplashView.swift; sourceTree = "<group>"; };
+		5FE91C3528D03E96EEA2DB61 /* MagicFaceSharedScanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceSharedScanStore.swift; sourceTree = "<group>"; };
+		61D3B24154D76C3D2B1D6988 /* YanzhichengClientSecrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = YanzhichengClientSecrets.plist; sourceTree = "<group>"; };
+		722D634DD833FDFAE29586C4 /* MagicFaceAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceAPIClient.swift; sourceTree = "<group>"; };
+		76E94902EF0828C9481A6F36 /* privacy-policy.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "privacy-policy.html"; sourceTree = "<group>"; };
+		7841B1B8F2A1AC463D571A4B /* MagicFaceLocalDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceLocalDemo.swift; sourceTree = "<group>"; };
+		84FD14F5C3F415F8625C8539 /* MagicFaceCloudAuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceCloudAuthStore.swift; sourceTree = "<group>"; };
+		8743CEC49DFAEBDBDC38D702 /* user-agreement.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "user-agreement.html"; sourceTree = "<group>"; };
+		88C22E97CB9A45489AFE76D9 /* MagicFaceAstroEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceAstroEngine.swift; sourceTree = "<group>"; };
+		911A7D68DECDAD053997F861 /* MagicFaceAstroUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceAstroUI.swift; sourceTree = "<group>"; };
+		994062780E2F36893F70921E /* MagicFaceLocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceLocationService.swift; sourceTree = "<group>"; };
+		A9F8E432E0227754CEE392DF /* MagicFaceAppEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceAppEntry.swift; sourceTree = "<group>"; };
+		AB06B1A78399C33A8460FE45 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B02B162C198D30BBBCC94A71 /* YanzhichengAPIModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YanzhichengAPIModels.swift; sourceTree = "<group>"; };
+		B4D196CA9F10AA065AD229DE /* MagicFaceAuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceAuthView.swift; sourceTree = "<group>"; };
+		B913C0D71457C11866B52371 /* MagicFaceRegisterSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceRegisterSuccessView.swift; sourceTree = "<group>"; };
+		BE9717CFF86AECEBB4ED7C37 /* MagicFaceCompatibilityEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceCompatibilityEngine.swift; sourceTree = "<group>"; };
+		C2C3C56C338F7C4080F89D70 /* MagicFacePolicyViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFacePolicyViews.swift; sourceTree = "<group>"; };
+		C3A2FF9A3B6EA9336528C9D5 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		D10515C70CAC7A8E296BC7D4 /* MagicFaceScan3d.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = MagicFaceScan3d.xcconfig; sourceTree = "<group>"; };
+		D348599FF64BF5E173619B5C /* MagicFaceMainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceMainTabView.swift; sourceTree = "<group>"; };
+		D44AC0D2C3A928BC5C173AFD /* MagicFaceApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MagicFaceApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9EA82539C21A31F1B205845 /* MagicFaceAnnotatedImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceAnnotatedImageView.swift; sourceTree = "<group>"; };
+		DBF8C768D00559DE238EF6AB /* MagicFaceBloodType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceBloodType.swift; sourceTree = "<group>"; };
+		DE177406F51F7636A2B6749D /* face_landmarker.task */ = {isa = PBXFileReference; path = face_landmarker.task; sourceTree = "<group>"; };
+		DF2F58E7B999F6FEF674980F /* MagicFaceLocalInviteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceLocalInviteStore.swift; sourceTree = "<group>"; };
+		E2D76BB8486979E03A3DE50A /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		E4F3F1FC254729FF08BEB789 /* APIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfig.swift; sourceTree = "<group>"; };
+		E525389AE23F4068E4DE4FDE /* MagicFaceReportHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceReportHistoryStore.swift; sourceTree = "<group>"; };
+		E849539CB920FA99D6CA4989 /* MagicFaceCloudAuthBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceCloudAuthBridge.swift; sourceTree = "<group>"; };
+		EC003A85C8D2DE8ABF898226 /* huaga_scan3d.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = huaga_scan3d.framework; path = Vendor/Frameworks/huaga_scan3d.framework; sourceTree = "<group>"; };
+		F06B783428ACD17132DCC62F /* MagicFaceBloodTypeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceBloodTypeEngine.swift; sourceTree = "<group>"; };
+		F0BCAC23DE5612C5B8B27CC7 /* MagicFaceSplashProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceSplashProgressBar.swift; sourceTree = "<group>"; };
+		F132A1400659925B2BB23994 /* MagicFaceRegionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicFaceRegionData.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B96EF23EA38BBBF4B06BDFDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDACAB906FC9536507C8EB9D /* huaga_tao.framework in Frameworks */,
+				6FCFE62C4014F99ADE7D2444 /* huaga_scan3d.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05631BBE6DE1504657E47155 = {
+			isa = PBXGroup;
+			children = (
+				AB06B1A78399C33A8460FE45 /* Assets.xcassets */,
+				9526C2550AAC46B59EF7F0C7 /* Config */,
+				FC45EFB1BDB537F37AF15C31 /* MagicFaceApp */,
+				06E1F930FE6EB657CEA35509 /* MagicFaceCompatibility */,
+				AD8E6DC612B421CDB6B4ED77 /* Frameworks */,
+				BFBABE90229E89C370F23CC7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		06E1F930FE6EB657CEA35509 /* MagicFaceCompatibility */ = {
+			isa = PBXGroup;
+			children = (
+				722D634DD833FDFAE29586C4 /* MagicFaceAPIClient.swift */,
+				B4D196CA9F10AA065AD229DE /* MagicFaceAuthView.swift */,
+				DBF8C768D00559DE238EF6AB /* MagicFaceBloodType.swift */,
+				BE9717CFF86AECEBB4ED7C37 /* MagicFaceCompatibilityEngine.swift */,
+				256D67C3789024795F561DFC /* MagicFaceCompatibilityFlowView.swift */,
+				7841B1B8F2A1AC463D571A4B /* MagicFaceLocalDemo.swift */,
+				DF2F58E7B999F6FEF674980F /* MagicFaceLocalInviteStore.swift */,
+				994062780E2F36893F70921E /* MagicFaceLocationService.swift */,
+				39B68C9541DE50C0938DE614 /* MagicFaceProfileSetupView.swift */,
+				F132A1400659925B2BB23994 /* MagicFaceRegionData.swift */,
+				24374D18D913362ADAE0CBA8 /* MagicFaceRegionPickerView.swift */,
+				B913C0D71457C11866B52371 /* MagicFaceRegisterSuccessView.swift */,
+				5FB8B107868433830E987CDB /* MagicFaceSplashView.swift */,
+				575108C78922DAD844A16F74 /* MagicFaceUserProfile.swift */,
+				C3A2FF9A3B6EA9336528C9D5 /* README.md */,
+			);
+			path = MagicFaceCompatibility;
+			sourceTree = "<group>";
+		};
+		9526C2550AAC46B59EF7F0C7 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				D10515C70CAC7A8E296BC7D4 /* MagicFaceScan3d.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		9D16FF125ACB803CDBF00119 /* CloudAuth */ = {
+			isa = PBXGroup;
+			children = (
+				E4F3F1FC254729FF08BEB789 /* APIConfig.swift */,
+				E2D76BB8486979E03A3DE50A /* AppEnvironment.swift */,
+				58BB204F65198EB611B56C86 /* KeychainTokenStore.swift */,
+				0273ACC785AC299806FC7EB6 /* YanzhichengAPIClient.swift */,
+				B02B162C198D30BBBCC94A71 /* YanzhichengAPIModels.swift */,
+				61D3B24154D76C3D2B1D6988 /* YanzhichengClientSecrets.plist */,
+			);
+			path = CloudAuth;
+			sourceTree = "<group>";
+		};
+		A18104C126E3057096A88AC6 /* ScanResources */ = {
+			isa = PBXGroup;
+			children = (
+				DE177406F51F7636A2B6749D /* face_landmarker.task */,
+				4D1654AB3D808C525DAB8A58 /* tracker_defaults_ipad.json */,
+				1D90BA4F0D20E87A5AB12901 /* tracker_defaults_iphone.json */,
+			);
+			path = ScanResources;
+			sourceTree = "<group>";
+		};
+		AD8E6DC612B421CDB6B4ED77 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EC003A85C8D2DE8ABF898226 /* huaga_scan3d.framework */,
+				5ADD494093C17E888FF7FD08 /* huaga_tao.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		BFBABE90229E89C370F23CC7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D44AC0D2C3A928BC5C173AFD /* MagicFaceApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EDA35B0F121862C07D526C35 /* Policies */ = {
+			isa = PBXGroup;
+			children = (
+				76E94902EF0828C9481A6F36 /* privacy-policy.html */,
+				8743CEC49DFAEBDBDC38D702 /* user-agreement.html */,
+			);
+			path = Policies;
+			sourceTree = "<group>";
+		};
+		FC45EFB1BDB537F37AF15C31 /* MagicFaceApp */ = {
+			isa = PBXGroup;
+			children = (
+				4AA40F05C80D7EB602E5477E /* Info.plist */,
+				D9EA82539C21A31F1B205845 /* MagicFaceAnnotatedImageView.swift */,
+				A9F8E432E0227754CEE392DF /* MagicFaceAppEntry.swift */,
+				88C22E97CB9A45489AFE76D9 /* MagicFaceAstroEngine.swift */,
+				911A7D68DECDAD053997F861 /* MagicFaceAstroUI.swift */,
+				F06B783428ACD17132DCC62F /* MagicFaceBloodTypeEngine.swift */,
+				58CBF0A7050521528398E6E3 /* MagicFaceBrandLogo.swift */,
+				0CCF5AF43E1BF60F5BB68DC4 /* MagicFaceBrandTitle.swift */,
+				E849539CB920FA99D6CA4989 /* MagicFaceCloudAuthBridge.swift */,
+				84FD14F5C3F415F8625C8539 /* MagicFaceCloudAuthStore.swift */,
+				12DD410E4A2CBB042901FF6B /* MagicFaceHomeView.swift */,
+				D348599FF64BF5E173619B5C /* MagicFaceMainTabView.swift */,
+				359DBF72EFF543273EAF5BCA /* MagicFaceMatchHistoryStore.swift */,
+				05E9E678D568922707A7F45A /* MagicFaceMatchHistoryView.swift */,
+				3CD603E4DC2CBD1C6AC69FDC /* MagicFacePersonalProfileAnalysis.swift */,
+				C2C3C56C338F7C4080F89D70 /* MagicFacePolicyViews.swift */,
+				E525389AE23F4068E4DE4FDE /* MagicFaceReportHistoryStore.swift */,
+				56F1F0C6126C55EADE639496 /* MagicFaceReportHistoryView.swift */,
+				0F13D70F059E1A9E57DCA4F8 /* MagicFaceScanBootstrap.swift */,
+				428F8D528CA4A99AF8BEBA51 /* MagicFaceScanTipsViews.swift */,
+				529B033FD62F2FDA8195D1D8 /* MagicFaceScanView.swift */,
+				5FE91C3528D03E96EEA2DB61 /* MagicFaceSharedScanStore.swift */,
+				0828E298C1841A95EA1F6D30 /* MagicFaceSingleReportView.swift */,
+				5A132E4EC4102B6EE445BB97 /* MagicFaceSmsAuthView.swift */,
+				F0BCAC23DE5612C5B8B27CC7 /* MagicFaceSplashProgressBar.swift */,
+				4693A37F5E7B475CA079B238 /* MagicFaceTheme.swift */,
+				59B07A0436918AAB87450BE8 /* MagicFaceTrackerDeviceDefaults.swift */,
+				9D16FF125ACB803CDBF00119 /* CloudAuth */,
+				EDA35B0F121862C07D526C35 /* Policies */,
+				A18104C126E3057096A88AC6 /* ScanResources */,
+			);
+			path = MagicFaceApp;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3185E0B10C8D49ECFEA24AB4 /* MagicFaceApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1C104AE0660C894C541871F /* Build configuration list for PBXNativeTarget "MagicFaceApp" */;
+			buildPhases = (
+				2648B3FCCED0F65DFDCFCD44 /* Sources */,
+				2797045AC18850FDC48B3496 /* Resources */,
+				B96EF23EA38BBBF4B06BDFDD /* Frameworks */,
+				642DDC420B32A2A2C94117AE /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MagicFaceApp;
+			packageProductDependencies = (
+			);
+			productName = MagicFaceApp;
+			productReference = D44AC0D2C3A928BC5C173AFD /* MagicFaceApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3A9B5B3375ED77305F4F5947 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = D497E2A61CC1A98D76FD39E3 /* Build configuration list for PBXProject "MagicFaceApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 05631BBE6DE1504657E47155;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BFBABE90229E89C370F23CC7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3185E0B10C8D49ECFEA24AB4 /* MagicFaceApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2797045AC18850FDC48B3496 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F738229DDA431745AE62132F /* Assets.xcassets in Resources */,
+				405FEBA537FD60949F75DC0E /* README.md in Resources */,
+				9D99FCD15342BA53F73353F6 /* YanzhichengClientSecrets.plist in Resources */,
+				D46103E543640604F2D2D42C /* face_landmarker.task in Resources */,
+				2D4A702A7BF92D4FC1912B3F /* privacy-policy.html in Resources */,
+				C476CA4346223AA8AE863F5F /* tracker_defaults_ipad.json in Resources */,
+				2F1B342FC0B0D215D2A9F288 /* tracker_defaults_iphone.json in Resources */,
+				8AB50954AB76DCC4B921D9F2 /* user-agreement.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2648B3FCCED0F65DFDCFCD44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0253C210B1F5E7A59EF07E2 /* APIConfig.swift in Sources */,
+				50DA21EC5456346F7B5D9A97 /* AppEnvironment.swift in Sources */,
+				1B87579E530B7237FDD676BB /* KeychainTokenStore.swift in Sources */,
+				7D99359B92A086CE3C674126 /* MagicFaceAPIClient.swift in Sources */,
+				0872E0879AEEE5AA3126BC8D /* MagicFaceAnnotatedImageView.swift in Sources */,
+				B5B8CC593F130C63BB4BB6D9 /* MagicFaceAppEntry.swift in Sources */,
+				C7528259732EEA72A9A80D6C /* MagicFaceAstroEngine.swift in Sources */,
+				2D73FC70CF28FBD93533D531 /* MagicFaceAstroUI.swift in Sources */,
+				FFBAA1316F8A00E9119B5359 /* MagicFaceAuthView.swift in Sources */,
+				7EB518AC7447546E3407C9BB /* MagicFaceBloodType.swift in Sources */,
+				4D93C6664151092E46FA4F9D /* MagicFaceBloodTypeEngine.swift in Sources */,
+				A6229FB1A17D0B1F3E564D8D /* MagicFaceBrandLogo.swift in Sources */,
+				5D93ECD0C031B1E1CE7E00C7 /* MagicFaceBrandTitle.swift in Sources */,
+				C3FF7A2A37682D729FCB1A08 /* MagicFaceCloudAuthBridge.swift in Sources */,
+				6FB57E668E9F0B7637D8A4C8 /* MagicFaceCloudAuthStore.swift in Sources */,
+				C7D4ECF5A7F8096147F7FFA7 /* MagicFaceCompatibilityEngine.swift in Sources */,
+				9751538CE67E8F4F9BC75F28 /* MagicFaceCompatibilityFlowView.swift in Sources */,
+				4B5C0029C225DE9668CFAFAC /* MagicFaceHomeView.swift in Sources */,
+				75FC2F72BD9B25C9292DF4FC /* MagicFaceLocalDemo.swift in Sources */,
+				D11F082EF048201156BC3BF6 /* MagicFaceLocalInviteStore.swift in Sources */,
+				7C72DA9320A9E366060C9FFB /* MagicFaceLocationService.swift in Sources */,
+				933C23A90F6C60F5B8136C03 /* MagicFaceMainTabView.swift in Sources */,
+				EF456BCB8837CB79B4271E47 /* MagicFaceMatchHistoryStore.swift in Sources */,
+				912F04110838E93138AA9417 /* MagicFaceMatchHistoryView.swift in Sources */,
+				3C52A2AC3581283F215DCDE1 /* MagicFacePersonalProfileAnalysis.swift in Sources */,
+				47CE9EDC15803A7A6C3E5F01 /* MagicFacePolicyViews.swift in Sources */,
+				5D37A7FD4B1877B4458302AB /* MagicFaceProfileSetupView.swift in Sources */,
+				B741927F77F22265A661D1CE /* MagicFaceRegionData.swift in Sources */,
+				7E3AFA91552BAD4DA72309DA /* MagicFaceRegionPickerView.swift in Sources */,
+				0602425298DA951411D36804 /* MagicFaceRegisterSuccessView.swift in Sources */,
+				625559794401B6E50C710D16 /* MagicFaceReportHistoryStore.swift in Sources */,
+				52939121198D5384E092F430 /* MagicFaceReportHistoryView.swift in Sources */,
+				1AC8425496F4C9D239C496CA /* MagicFaceScanBootstrap.swift in Sources */,
+				DE0A726206C9737E8AFD877A /* MagicFaceScanTipsViews.swift in Sources */,
+				0439BB483613EE20775E3088 /* MagicFaceScanView.swift in Sources */,
+				84BB6A94B0419D91D6BCB350 /* MagicFaceSharedScanStore.swift in Sources */,
+				B1634F5E4CDF92FE27F54AD3 /* MagicFaceSingleReportView.swift in Sources */,
+				ABC6DFE7D7BA1980A24A3B09 /* MagicFaceSmsAuthView.swift in Sources */,
+				FAF91D42CAEB9882B08666F9 /* MagicFaceSplashProgressBar.swift in Sources */,
+				B87D5F1E983313C7823CFB8F /* MagicFaceSplashView.swift in Sources */,
+				6ADED8A520F104071EE11130 /* MagicFaceTheme.swift in Sources */,
+				062A3BCF5AC39AB167CAC5A2 /* MagicFaceTrackerDeviceDefaults.swift in Sources */,
+				464436E673B5850765732D2D /* MagicFaceUserProfile.swift in Sources */,
+				2CF22038B5DC90C7B2CF200D /* YanzhichengAPIClient.swift in Sources */,
+				D6A0B2B5F37AFCEEE385184D /* YanzhichengAPIModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1DEB3EF34F7D811246E46B51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		35CF8960994D0EB87D75E0F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D10515C70CAC7A8E296BC7D4 /* MagicFaceScan3d.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_RESOURCE_ACCESS_LOCATION = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/Frameworks\"",
+				);
+				INFOPLIST_FILE = MagicFaceApp/Info.plist;
+				INFOPLIST_KEY_APIEnvironment = production;
+				INFOPLIST_KEY_CFBundleDisplayName = "立相";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于面相扫描与分析";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用于自动填充你的现居地";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "用于选择正脸照片";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kitty.lixiang;
+				PRODUCT_NAME = MagicFace;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A880F74241C7A94C20B5E49E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B29B95A84DC55E966C5C0086 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D10515C70CAC7A8E296BC7D4 /* MagicFaceScan3d.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_RESOURCE_ACCESS_LOCATION = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/Frameworks\"",
+				);
+				INFOPLIST_FILE = MagicFaceApp/Info.plist;
+				INFOPLIST_KEY_APIEnvironment = production;
+				INFOPLIST_KEY_CFBundleDisplayName = "立相";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于面相扫描与分析";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用于自动填充你的现居地";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "用于选择正脸照片";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kitty.lixiang;
+				PRODUCT_NAME = MagicFace;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D1C104AE0660C894C541871F /* Build configuration list for PBXNativeTarget "MagicFaceApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35CF8960994D0EB87D75E0F2 /* Debug */,
+				B29B95A84DC55E966C5C0086 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D497E2A61CC1A98D76FD39E3 /* Build configuration list for PBXProject "MagicFaceApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A880F74241C7A94C20B5E49E /* Debug */,
+				1DEB3EF34F7D811246E46B51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3A9B5B3375ED77305F4F5947 /* Project object */;
+}

@@ -1,0 +1,22 @@
+{
+  "_description": "iPad（尤其 Air 类无 LiDAR、后置模组较弱）：提高角点质量门槛、略增像素噪声权重、拉大关键帧间距与相对位移，收紧重投影与三角化方差，减轻飞点/糊帧对点云的影响。若跟踪易丢可略降 MinScore 或 MinRelativeDistance。注意：立体稠密深度使用 resolutionLevel=1（比 iPhone 的 2 更密），在 HGScanController.reset() 中硬编码。",
+  "GridWidth": 20,
+  "GridHeight": 16,
+  "MinRelativeDistance": 0.14,
+  "InitTrackFirstFrame": false,
+  "InitPixelNoise": 1.35,
+  "InitSigma": 5.0,
+  "InitMaxAge": 100,
+  "InitDepthVarianceThreshold": 0.00075,
+  "MinScore": 4.0,
+  "MinNumPointsThreshold": 52,
+  "MinKeyframeInterval": 4,
+  "MaxKeyframeInterval": 0,
+  "SearchLastN": 8,
+  "BundleAdjustLastNKeyframes": 10,
+  "ReprojThreshold": 3.0,
+  "TrackerPixelNoise": 1.85,
+  "BundleAdjustPixelNoise": 1.85,
+  "MinNumBundleAdjustKeyframes": 7,
+  "DepthType": "stereo_depthmap"
+}

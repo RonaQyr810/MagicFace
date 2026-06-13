@@ -1,0 +1,4 @@
+framework module huaga_scan3d {
+  header "huaga_scan3d-Swift.h"
+  requires objc
+}

@@ -1,0 +1,6 @@
+framework module huaga_tao {
+  umbrella header "huaga_tao.h"
+  export *
+
+  module * { export * }
+}

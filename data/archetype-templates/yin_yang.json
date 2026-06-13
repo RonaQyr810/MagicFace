@@ -1,0 +1,9 @@
+{
+  "archetype": "yinYang",
+  "label": "阴阳咬合型",
+  "chemistry": "{{label}}：{{shapeA}} 的情感供给与 {{shapeB}} 的理智分析形成能量互补。",
+  "energyFlow": "{{shapeA}} 方输出【热度、黏性】→ {{shapeB}} 方；{{shapeB}} 方输出【骨架、方向】→ {{shapeA}} 方。",
+  "goldenMoments": "一方给予无条件包容，另一方在这种包容中获得难得的松弛感。",
+  "stormMoments": "追与逃模式：情感需求错位，一方加倍付出，另一方选择后退。",
+  "advice": "翻译爱的语言：冷静不是不爱；一句简短肯定、一个主动拥抱，效能远胜十个逻辑方案。"
+}

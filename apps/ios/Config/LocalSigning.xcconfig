@@ -1,0 +1,4 @@
+// 立相专用 Bundle ID（禁止使用 com.kitty.salarypet，该 ID 属于另一款软件）
+DEVELOPMENT_TEAM = KJ47GHQWWU
+PRODUCT_BUNDLE_IDENTIFIER = com.kitty.lixiang
+CODE_SIGN_STYLE = Automatic

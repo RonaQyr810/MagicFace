@@ -1,0 +1,8 @@
+// 3D 扫描 SDK — 与 /Users/zuckxu/Documents/ios 对齐。
+// 先运行 apps/ios/scripts/link-scan3d.sh；有 huaga_scan3d 时会生成 Generated/Scan3dLink.xcconfig。
+#include? "LocalSigning.xcconfig"
+#include? "Generated/DevAlgoHost.xcconfig"
+#include? "Generated/Scan3dLink.xcconfig"
+
+FRAMEWORK_SEARCH_PATHS = $(inherited) "$(SRCROOT)/Vendor/Frameworks" "$(HOME)/Documents/ios/framework"
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

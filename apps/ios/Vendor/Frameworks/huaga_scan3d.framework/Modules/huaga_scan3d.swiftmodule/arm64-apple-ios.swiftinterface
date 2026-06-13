@@ -1,0 +1,2503 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios14.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name huaga_scan3d
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import AVFoundation
+import Combine
+import CoreGraphics
+import CoreImage
+import CoreVideo
+import DeveloperToolsSupport
+import Foundation
+import ObjectiveC
+import QuartzCore
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import simd
+@objc @_inheritsConvenienceInitializers open class HGScanController : ObjectiveC.NSObject, Combine.ObservableObject {
+  public enum EventType {
+    case keyframeAdded
+    case trackerProgress
+    case denseProgress
+    case meshingProgress
+    case texturingProgress
+    case meshGeometryUpdated
+    public static func == (a: huaga_scan3d.HGScanController.EventType, b: huaga_scan3d.HGScanController.EventType) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public enum ScanState {
+    case idle
+    case scanning
+    case waitForPointCloud
+    case pointCloudDone
+    case waitForMesh
+    case meshDone
+    case waitForTexture
+    case finished
+    public static func == (a: huaga_scan3d.HGScanController.ScanState, b: huaga_scan3d.HGScanController.ScanState) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($scanState) public var scanState: huaga_scan3d.HGScanController.ScanState {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $scanState: Combine.Published<huaga_scan3d.HGScanController.ScanState>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($cameraFeedReady) public var cameraFeedReady: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $cameraFeedReady: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($cameraAspectRatio) public var cameraAspectRatio: Swift.Float {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $cameraAspectRatio: Combine.Published<Swift.Float>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public var ambientLightDetectionEnabled: Swift.Bool
+  @Combine.Published @_projectedValueProperty($ambientLightScore) public var ambientLightScore: Swift.Float {
+    get
+  }
+  public var $ambientLightScore: Combine.Published<Swift.Float>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($isLightingTooDark) public var isLightingTooDark: Swift.Bool {
+    get
+  }
+  public var $isLightingTooDark: Combine.Published<Swift.Bool>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($hasAmbientLightEstimate) public var hasAmbientLightEstimate: Swift.Bool {
+    get
+  }
+  public var $hasAmbientLightEstimate: Combine.Published<Swift.Bool>.Publisher {
+    get
+  }
+  public var ambientLightTooDarkEnter: Swift.Float
+  public var ambientLightTooDarkExit: Swift.Float
+  @Combine.Published @_projectedValueProperty($progress) public var progress: Swift.Float {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $progress: Combine.Published<Swift.Float>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($keyframeCount) public var keyframeCount: Swift.Int {
+    get
+  }
+  public var $keyframeCount: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  weak public var trackballViewRef: Swift.AnyObject?
+  weak public var streamingTsdfViewRef: Swift.AnyObject?
+  @Combine.Published @_projectedValueProperty($meshPreviewUseRedWaxMaterial) public var meshPreviewUseRedWaxMaterial: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $meshPreviewUseRedWaxMaterial: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($meshPreviewTriangleWireframeOverlay) public var meshPreviewTriangleWireframeOverlay: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $meshPreviewTriangleWireframeOverlay: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum MeshInspectViewAngle : Swift.Int, Swift.CaseIterable, Swift.Identifiable {
+    case front
+    case leftLateral
+    case rightLateral
+    public var id: Swift.Int {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.Int)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGScanController.MeshInspectViewAngle]
+    public typealias ID = Swift.Int
+    public typealias RawValue = Swift.Int
+    nonisolated public static var allCases: [huaga_scan3d.HGScanController.MeshInspectViewAngle] {
+      get
+    }
+    public var rawValue: Swift.Int {
+      get
+    }
+  }
+  public enum TrackingStatus {
+    case good
+    case weak
+    case lost
+    public static func == (a: huaga_scan3d.HGScanController.TrackingStatus, b: huaga_scan3d.HGScanController.TrackingStatus) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($trackingStatus) public var trackingStatus: huaga_scan3d.HGScanController.TrackingStatus {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $trackingStatus: Combine.Published<huaga_scan3d.HGScanController.TrackingStatus>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($trackingInitialized) public var trackingInitialized: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $trackingInitialized: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public var trackerOptions: huaga_scan3d.HGTrackerOptions
+  public var stereoOptions: huaga_scan3d.HGStereoOptions
+  public var fusionOptions: huaga_scan3d.HGFusionOptions
+  public var meshingOptions: huaga_scan3d.HGMeshingOptions
+  public var texturingOptions: huaga_scan3d.HGTexturingOptions
+  public var scalingOptions: huaga_scan3d.HGScalingOptions
+  public var isTrackerEllipseMaskEnabled: Swift.Bool {
+    get
+    set
+  }
+  public var isDenseEllipseMaskEnabled: Swift.Bool {
+    get
+    set
+  }
+  public enum CameraFacing {
+    case backFacing
+    case frontFacing
+    public static func == (a: huaga_scan3d.HGScanController.CameraFacing, b: huaga_scan3d.HGScanController.CameraFacing) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($cameraFacing) public var cameraFacing: huaga_scan3d.HGScanController.CameraFacing {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $cameraFacing: Combine.Published<huaga_scan3d.HGScanController.CameraFacing>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum CameraLens {
+    case wide
+    case ultraWide
+    case tele
+    public static func == (a: huaga_scan3d.HGScanController.CameraLens, b: huaga_scan3d.HGScanController.CameraLens) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($cameraLens) public var cameraLens: huaga_scan3d.HGScanController.CameraLens {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $cameraLens: Combine.Published<huaga_scan3d.HGScanController.CameraLens>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum CameraResolution {
+    case resolution1280x720
+    case resolution1920x1080
+    case resolution1920x1440
+    case resolution3840x2160
+    public static func == (a: huaga_scan3d.HGScanController.CameraResolution, b: huaga_scan3d.HGScanController.CameraResolution) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($cameraResolution) public var cameraResolution: huaga_scan3d.HGScanController.CameraResolution {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $cameraResolution: Combine.Published<huaga_scan3d.HGScanController.CameraResolution>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum DepthSensor {
+    case none
+    case stereo
+    case tof
+    public static func == (a: huaga_scan3d.HGScanController.DepthSensor, b: huaga_scan3d.HGScanController.DepthSensor) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($useDepthSensor) public var useDepthSensor: huaga_scan3d.HGScanController.DepthSensor {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $useDepthSensor: Combine.Published<huaga_scan3d.HGScanController.DepthSensor>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($lowISOMode) public var lowISOMode: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $lowISOMode: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($lowISOModeSupported) public var lowISOModeSupported: Swift.Bool {
+    get
+  }
+  public var $lowISOModeSupported: Combine.Published<Swift.Bool>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($fixCameraAdjustmentDuringScanning) public var fixCameraAdjustmentDuringScanning: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $fixCameraAdjustmentDuringScanning: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public var keyframePhotoTexturingEnabled: Swift.Bool
+  public var keyframePhotoTexturingStride: Swift.Int
+  public var keyframePhotoPreferAppleCalibration: Swift.Bool
+  @Combine.Published @_projectedValueProperty($keyframePhotoDebugCaptureScheduled) public var keyframePhotoDebugCaptureScheduled: Swift.Int {
+    get
+  }
+  public var $keyframePhotoDebugCaptureScheduled: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($keyframePhotoDebugPhotoFailed) public var keyframePhotoDebugPhotoFailed: Swift.Int {
+    get
+  }
+  public var $keyframePhotoDebugPhotoFailed: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($keyframePhotoDebugUpsertSucceeded) public var keyframePhotoDebugUpsertSucceeded: Swift.Int {
+    get
+  }
+  public var $keyframePhotoDebugUpsertSucceeded: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($keyframePhotoDebugUpsertFailed) public var keyframePhotoDebugUpsertFailed: Swift.Int {
+    get
+  }
+  public var $keyframePhotoDebugUpsertFailed: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($keyframePhotoDebugUsedAppleCalib) public var keyframePhotoDebugUsedAppleCalib: Swift.Int {
+    get
+  }
+  public var $keyframePhotoDebugUsedAppleCalib: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($keyframePhotoDebugUsedScaledIntrinsics) public var keyframePhotoDebugUsedScaledIntrinsics: Swift.Int {
+    get
+  }
+  public var $keyframePhotoDebugUsedScaledIntrinsics: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  @objc override dynamic public init()
+  open func reset()
+  public func addEventListener(_ listener: @escaping (huaga_scan3d.HGScanController.EventType, Swift.Int64) -> Swift.Void)
+  public func notifyMeshGeometryUpdated()
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func getCurrentContext() -> huaga_scan3d.HGContext?
+  #endif
+  public func scaleData(factor: Swift.Float) -> Swift.Bool
+  public func getCameraResolutions(facing: huaga_scan3d.HGScanController.CameraFacing, depthSensor: huaga_scan3d.HGScanController.DepthSensor, lens: huaga_scan3d.HGScanController.CameraLens) -> [huaga_scan3d.HGScanController.CameraResolution]
+  public func getCameraLenses(facing: huaga_scan3d.HGScanController.CameraFacing, depthSensor: huaga_scan3d.HGScanController.DepthSensor) -> [huaga_scan3d.HGScanController.CameraLens]
+  public func getDepthSensors(facing: huaga_scan3d.HGScanController.CameraFacing, useArKit: Swift.Bool) -> [huaga_scan3d.HGScanController.DepthSensor]
+  public func resetKeyframePhotoDebugCounters()
+  public func switchCamera()
+  public func pauseCamera()
+  public func unpauseCamera()
+  public func runMeshing()
+  public func startScan()
+  public func pauseScan()
+  public func stopScan()
+  open func storeModel() -> Swift.Bool
+  public func getModelUuid() -> Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func onCameraFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func processFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, depthBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func processFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, depthBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3, depthIntrinsic: simd.simd_float3x3?, depthWidth: Swift.Int, depthHeight: Swift.Int)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func processFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, depthBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3, rotation: simd.simd_float3x3, translation: simd.simd_float3)
+  #endif
+  open func processMeshing()
+  open func processTexturing()
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+extension huaga_scan3d.HGScanController {
+  public func requestMeshInspectViewAngle(_ angle: huaga_scan3d.HGScanController.MeshInspectViewAngle)
+}
+extension huaga_scan3d.HGScanController {
+  public func setEllipseMaskSize(width: Swift.Float, height: Swift.Float)
+  public func setTrackerEllipseMaskSize(width: Swift.Float, height: Swift.Float)
+  public func setDenseEllipseMaskSize(width: Swift.Float, height: Swift.Float)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setMask(_ image: UIKit.UIImage?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setTrackingMask(_ image: UIKit.UIImage?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setReconstructionMask(_ image: UIKit.UIImage?)
+  #endif
+}
+extension huaga_scan3d.HGScanController {
+  public func scaleData(_ factor: Swift.Float) -> Swift.Bool
+}
+open class HGDefaultSettings : Combine.ObservableObject {
+  open var scanController: huaga_scan3d.HGScanController?
+  public var resetRequired: Swift.Bool
+  @Combine.Published @_projectedValueProperty($displayMapPoints) public var displayMapPoints: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $displayMapPoints: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($displayEllipse) public var displayEllipse: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $displayEllipse: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($displayAxis) public var displayAxis: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $displayAxis: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($displayFaceLandmarkOverlay) public var displayFaceLandmarkOverlay: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $displayFaceLandmarkOverlay: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum Tracker : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case arhg
+    case arkit
+    case face
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.Tracker]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.Tracker] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($sensorTracker) public var sensorTracker: huaga_scan3d.HGDefaultSettings.Tracker {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $sensorTracker: Combine.Published<huaga_scan3d.HGDefaultSettings.Tracker>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum Resolutions : Swift.String, huaga_scan3d.LocalizableName {
+    case res2160
+    case res1080
+    case res1080x1440
+    case res720
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($cameraResolution) public var cameraResolution: huaga_scan3d.HGDefaultSettings.Resolutions {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $cameraResolution: Combine.Published<huaga_scan3d.HGDefaultSettings.Resolutions>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum Lenses : Swift.String, huaga_scan3d.LocalizableName {
+    case wide
+    case ultraWide
+    case tele
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($cameraLens) public var cameraLens: huaga_scan3d.HGDefaultSettings.Lenses {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $cameraLens: Combine.Published<huaga_scan3d.HGDefaultSettings.Lenses>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum DepthSensors : Swift.String, huaga_scan3d.LocalizableName {
+    case none
+    case stereo
+    case tof
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($depthSensorFront) public var depthSensorFront: huaga_scan3d.HGDefaultSettings.DepthSensors {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $depthSensorFront: Combine.Published<huaga_scan3d.HGDefaultSettings.DepthSensors>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($depthSensorBack) public var depthSensorBack: huaga_scan3d.HGDefaultSettings.DepthSensors {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $depthSensorBack: Combine.Published<huaga_scan3d.HGDefaultSettings.DepthSensors>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($useDepthTracker) public var useDepthTracker: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $useDepthTracker: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($showDepth) public var showDepth: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $showDepth: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum StereoMethods : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case none
+    case improved
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.StereoMethods]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.StereoMethods] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($stereoMethod) public var stereoMethod: huaga_scan3d.HGDefaultSettings.StereoMethods {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $stereoMethod: Combine.Published<huaga_scan3d.HGDefaultSettings.StereoMethods>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($livePreview) public var livePreview: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $livePreview: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum FusionMethods : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case monocular
+    case monocularSensor
+    case sensor
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.FusionMethods]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.FusionMethods] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($fusionDepthTypes) public var fusionDepthTypes: huaga_scan3d.HGDefaultSettings.FusionMethods {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $fusionDepthTypes: Combine.Published<huaga_scan3d.HGDefaultSettings.FusionMethods>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum MeshingMethods : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case legacy
+    case improved
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.MeshingMethods]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.MeshingMethods] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($meshingType) public var meshingType: huaga_scan3d.HGDefaultSettings.MeshingMethods {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $meshingType: Combine.Published<huaga_scan3d.HGDefaultSettings.MeshingMethods>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($meshingHoleFilling) public var meshingHoleFilling: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $meshingHoleFilling: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($meshingSmoothing) public var meshingSmoothing: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $meshingSmoothing: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($meshingCleanup) public var meshingCleanup: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $meshingCleanup: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum MeshingResolution : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case low
+    case medium
+    case high
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.MeshingResolution]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.MeshingResolution] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($meshingResolution) public var meshingResolution: huaga_scan3d.HGDefaultSettings.MeshingResolution {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $meshingResolution: Combine.Published<huaga_scan3d.HGDefaultSettings.MeshingResolution>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum MeshingQuality : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case low
+    case medium
+    case high
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.MeshingQuality]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.MeshingQuality] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($meshingQuality) public var meshingQuality: huaga_scan3d.HGDefaultSettings.MeshingQuality {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $meshingQuality: Combine.Published<huaga_scan3d.HGDefaultSettings.MeshingQuality>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum TexturingMethods : Swift.String, huaga_scan3d.LocalizableName, Swift.CaseIterable {
+    case none
+    case improved
+    public var localizedName: SwiftUICore.LocalizedStringKey {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias AllCases = [huaga_scan3d.HGDefaultSettings.TexturingMethods]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [huaga_scan3d.HGDefaultSettings.TexturingMethods] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($texturingMethod) public var texturingMethod: huaga_scan3d.HGDefaultSettings.TexturingMethods {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $texturingMethod: Combine.Published<huaga_scan3d.HGDefaultSettings.TexturingMethods>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public init()
+  public func setScanController(_ scanController: huaga_scan3d.HGScanController)
+  public func hasDepth() -> Swift.Bool
+  public func depthActive() -> Swift.Bool
+  public func checkDepth()
+  open func loadDefaults()
+  open func applySettings()
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public enum HGApp {
+  public static let kAppName: Swift.String
+}
+@_Concurrency.MainActor @preconcurrency public struct HGFaceScanView : SwiftUI.UIViewControllerRepresentable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(scanController: huaga_scan3d.HGFaceScanController, surfaceRenderMode: SwiftUICore.Binding<huaga_scan3d.HGScanView.SurfaceRenderMode>, dimmCameraImage: SwiftUICore.Binding<Swift.Bool>, displayMapPoints: SwiftUICore.Binding<Swift.Bool>, displayAxis: SwiftUICore.Binding<Swift.Bool>, displayEllipse: SwiftUICore.Binding<Swift.Bool>, displayFaceView: SwiftUICore.Binding<Swift.Bool>, displayMask: SwiftUICore.Binding<Swift.Bool>, maskImage: SwiftUICore.Binding<UIKit.UIImage?>, cameraViewClearColor: (r: Swift.Float, g: Swift.Float, b: Swift.Float, a: Swift.Float)? = nil, allowsTrackballPanTranslation: Swift.Bool = false)
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func makeUIViewController(context: huaga_scan3d.HGFaceScanView.Context) -> UIKit.UIViewController
+  @_Concurrency.MainActor @preconcurrency public func updateUIViewController(_ uiVC: UIKit.UIViewController, context: huaga_scan3d.HGFaceScanView.Context)
+  @_Concurrency.MainActor @preconcurrency public func makeCoordinator() -> huaga_scan3d.HGFaceScanView.Coordinator
+  @objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class Coordinator : huaga_scan3d.HGScanView.Coordinator {
+    @_Concurrency.MainActor @preconcurrency override public func initializeViews()
+    @_Concurrency.MainActor @preconcurrency public func applyFaceModes(displayFaceView: Swift.Bool)
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_Concurrency.MainActor @preconcurrency override public init(scanController: huaga_scan3d.HGScanController?, context: huaga_scan3d.HGContext?, streamingTsdfView: huaga_scan3d.HGStreamingTsdfView? = nil, cameraViewClearColor: (r: Swift.Float, g: Swift.Float, b: Swift.Float, a: Swift.Float)? = nil, offlineClearColor: (r: Swift.Float, g: Swift.Float, b: Swift.Float, a: Swift.Float)? = nil, offlineInspectZoomScale: Swift.Double? = nil)
+    #endif
+    @objc deinit
+  }
+  public typealias Body = Swift.Never
+  public typealias UIViewControllerType = UIKit.UIViewController
+}
+public struct HGFaceLandmarkDrawingStroke {
+  public var normalizedPoints: [CoreFoundation.CGPoint]
+  public var color: UIKit.UIColor
+  public var lineWidth: CoreFoundation.CGFloat
+  public var closed: Swift.Bool
+  public var drawVertices: Swift.Bool
+  public init(normalizedPoints: [CoreFoundation.CGPoint], color: UIKit.UIColor, lineWidth: CoreFoundation.CGFloat = 1.5, closed: Swift.Bool = false, drawVertices: Swift.Bool = true)
+}
+public enum HGFaceMediaPipeLandmarks {
+  public static func makeOverlayStrokes(normalizedPortraitMediaPipe478 mesh478PortraitMP: [CoreFoundation.CGPoint]) -> [huaga_scan3d.HGFaceLandmarkDrawingStroke]
+  public static func makeNoseTipPinchGuideStrokes(normalizedPortraitMediaPipe478 mesh478: [CoreFoundation.CGPoint]) -> [huaga_scan3d.HGFaceLandmarkDrawingStroke]
+  public static func makeNosePinchGuideStrokes(normalizedPortraitMediaPipe478 mesh478: [CoreFoundation.CGPoint]) -> [huaga_scan3d.HGFaceLandmarkDrawingStroke]
+  public static let mediaPipeNoseTipLandmarkIndex: Swift.Int
+  public static let mediaPipeNoseBridgeLandmarkIndex: Swift.Int
+  public static let mediaPipeLeftEyebrowPinchLandmarkIndex: Swift.Int
+  public static let mediaPipeRightEyebrowPinchLandmarkIndex: Swift.Int
+  public static let mediaPipeLeftCompareEyebrowLandmarkIndices: [Swift.Int]
+  public static let mediaPipeRightCompareEyebrowLandmarkIndices: [Swift.Int]
+  public static func makeEyebrowPinchGuideStrokes(normalizedPortraitMediaPipe478 mesh478: [CoreFoundation.CGPoint]) -> [huaga_scan3d.HGFaceLandmarkDrawingStroke]
+  public static let mediaPipeLeftCompareCheekLandmarkIndices: [Swift.Int]
+  public static let mediaPipeRightCompareCheekLandmarkIndices: [Swift.Int]
+  public static func makeCheekPinchGuideStrokes(normalizedPortraitMediaPipe478 mesh478: [CoreFoundation.CGPoint]) -> [huaga_scan3d.HGFaceLandmarkDrawingStroke]
+  public static let faceContourLandmarkIndices: [Swift.Int]
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency final public class HGFaceLandmarkOverlayUIView : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency final public var bufferAspect: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency final public var strokes: [huaga_scan3d.HGFaceLandmarkDrawingStroke] {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  @_Concurrency.MainActor @preconcurrency @objc override final public func draw(_ rect: CoreFoundation.CGRect)
+  @objc deinit
+}
+@_Concurrency.MainActor @preconcurrency public struct HGFaceLandmarkOverlayRepresentable : SwiftUI.UIViewRepresentable {
+  @_Concurrency.MainActor @preconcurrency public var bufferAspect: CoreFoundation.CGFloat
+  @_Concurrency.MainActor @preconcurrency public init(scanController: huaga_scan3d.HGFaceScanController, bufferAspect: CoreFoundation.CGFloat)
+  @_Concurrency.MainActor @preconcurrency public func makeUIView(context: huaga_scan3d.HGFaceLandmarkOverlayRepresentable.Context) -> huaga_scan3d.HGFaceLandmarkOverlayUIView
+  @_Concurrency.MainActor @preconcurrency public func updateUIView(_ uiView: huaga_scan3d.HGFaceLandmarkOverlayUIView, context: huaga_scan3d.HGFaceLandmarkOverlayRepresentable.Context)
+  public typealias Body = Swift.Never
+  public typealias Coordinator = Swift.Void
+  public typealias UIViewType = huaga_scan3d.HGFaceLandmarkOverlayUIView
+}
+@objc @_inheritsConvenienceInitializers public class HGFootScanController : huaga_scan3d.HGScanController {
+  public enum PlacementHint : Swift.Equatable {
+    case good
+    case tooFar
+    case tooClose
+    case offCenter
+    case unknown
+    public static func == (a: huaga_scan3d.HGFootScanController.PlacementHint, b: huaga_scan3d.HGFootScanController.PlacementHint) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public struct GuideROI : Swift.Equatable {
+    public var center: CoreFoundation.CGPoint
+    public var radiusX: CoreFoundation.CGFloat
+    public var radiusY: CoreFoundation.CGFloat
+    public static let `default`: huaga_scan3d.HGFootScanController.GuideROI
+    public static func == (a: huaga_scan3d.HGFootScanController.GuideROI, b: huaga_scan3d.HGFootScanController.GuideROI) -> Swift.Bool
+  }
+  @Combine.Published @_projectedValueProperty($placementHint) public var placementHint: huaga_scan3d.HGFootScanController.PlacementHint {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $placementHint: Combine.Published<huaga_scan3d.HGFootScanController.PlacementHint>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($guideROI) public var guideROI: huaga_scan3d.HGFootScanController.GuideROI {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $guideROI: Combine.Published<huaga_scan3d.HGFootScanController.GuideROI>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public func applyRearFootSoleScanPreset(settings: huaga_scan3d.HGDefaultSettings)
+  override public func reset()
+  override public func switchCamera()
+  #if compiler(>=5.3) && $NonescapableTypes
+  override open func onCameraFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3)
+  #endif
+  public var isPlacementStable: Swift.Bool {
+    get
+  }
+  public func placementHintText() -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class HGNailScanController : huaga_scan3d.HGScanController {
+  public enum PlacementHint : Swift.Equatable {
+    case ready
+    case placeInTarget
+    public static func == (a: huaga_scan3d.HGNailScanController.PlacementHint, b: huaga_scan3d.HGNailScanController.PlacementHint) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($placementHint) public var placementHint: huaga_scan3d.HGNailScanController.PlacementHint {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $placementHint: Combine.Published<huaga_scan3d.HGNailScanController.PlacementHint>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public var nailSegmentationModelPath: Swift.String?
+  public static let defaultOnnxResourceName: Swift.String
+  public static let defaultOnnxResourceExtension: Swift.String
+  public func applyRearNailScanPreset(settings: huaga_scan3d.HGDefaultSettings)
+  override public func reset()
+  override public func switchCamera()
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func resolveNailSegmentationOnnxModelPath() -> Swift.String?
+  #endif
+  @objc override dynamic public init()
+  @objc deinit
+}
+public enum HGFaceMediaPipeSyntheticLandmarks {
+  public static let faceLandmarkTopologyCount: Swift.Int
+  public static let faceOvalIndices: [Swift.Int]
+  public static func appendSynthetic500SeriesPortraitNormalized(landmarksPortraitMediaPipe: [CoreFoundation.CGPoint], defaultTripleExtrapolationScale: CoreFoundation.CGFloat = 2.0) -> [CoreFoundation.CGPoint]
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func buildExtendedFaceConvexHullMaskGrey8(width: Swift.Int, height: Swift.Int, landmarksPortraitMediaPipe_normalized_extended: [CoreFoundation.CGPoint], meshBaseCount: Swift.Int = faceLandmarkTopologyCount) -> Foundation.Data?
+  #endif
+}
+public enum HGFaceBeautyProportionAnalysis {
+  public struct Measurement : Swift.Sendable, Swift.Identifiable {
+    public let id: Swift.String
+    public let title: Swift.String
+    public let value: Swift.Double
+    public let unit: Swift.String
+    public init(id: Swift.String, title: Swift.String, value: Swift.Double, unit: Swift.String)
+    public typealias ID = Swift.String
+  }
+  public struct WidthMeasureLine : Swift.Sendable, Swift.Identifiable {
+    public let id: Swift.String
+    public let yNorm: CoreFoundation.CGFloat
+    public let x0Norm: CoreFoundation.CGFloat
+    public let x1Norm: CoreFoundation.CGFloat
+    public let title: Swift.String
+    public let value: Swift.Double
+    public init(id: Swift.String, yNorm: CoreFoundation.CGFloat, x0Norm: CoreFoundation.CGFloat, x1Norm: CoreFoundation.CGFloat, title: Swift.String, value: Swift.Double)
+    public typealias ID = Swift.String
+  }
+  public struct EyeTickLine : Swift.Sendable, Swift.Identifiable {
+    public let id: Swift.String
+    public let xNorm: CoreFoundation.CGFloat
+    public let y0Norm: CoreFoundation.CGFloat
+    public let y1Norm: CoreFoundation.CGFloat
+    public init(id: Swift.String, xNorm: CoreFoundation.CGFloat, y0Norm: CoreFoundation.CGFloat, y1Norm: CoreFoundation.CGFloat)
+    public typealias ID = Swift.String
+  }
+  public struct VerticalMeasureLine : Swift.Sendable, Swift.Identifiable {
+    public let id: Swift.String
+    public let xNorm: CoreFoundation.CGFloat
+    public let y0Norm: CoreFoundation.CGFloat
+    public let y1Norm: CoreFoundation.CGFloat
+    public let title: Swift.String
+    public let value: Swift.Double
+    public let dashed: Swift.Bool
+    public init(id: Swift.String, xNorm: CoreFoundation.CGFloat, y0Norm: CoreFoundation.CGFloat, y1Norm: CoreFoundation.CGFloat, title: Swift.String, value: Swift.Double, dashed: Swift.Bool)
+    public typealias ID = Swift.String
+  }
+  public struct AnalysisPoint : Swift.Sendable, Swift.Identifiable {
+    public let id: Swift.String
+    public let xNorm: CoreFoundation.CGFloat
+    public let yNorm: CoreFoundation.CGFloat
+    public init(id: Swift.String, xNorm: CoreFoundation.CGFloat, yNorm: CoreFoundation.CGFloat)
+    public typealias ID = Swift.String
+  }
+  public struct GuideGeometry : Swift.Sendable {
+    public let faceLeft: CoreFoundation.CGFloat
+    public let faceRight: CoreFoundation.CGFloat
+    public let faceTop: CoreFoundation.CGFloat
+    public let faceBottom: CoreFoundation.CGFloat
+    public let courtYs: [CoreFoundation.CGFloat]
+    public let fiveEyeXs: [CoreFoundation.CGFloat]
+    public let analysisPoints: [huaga_scan3d.HGFaceBeautyProportionAnalysis.AnalysisPoint]
+    public let widthLines: [huaga_scan3d.HGFaceBeautyProportionAnalysis.WidthMeasureLine]
+    public let eyeTicks: [huaga_scan3d.HGFaceBeautyProportionAnalysis.EyeTickLine]
+    public let verticalLines: [huaga_scan3d.HGFaceBeautyProportionAnalysis.VerticalMeasureLine]
+    public let measurements: [huaga_scan3d.HGFaceBeautyProportionAnalysis.Measurement]
+    public let courtUpperRatio: CoreFoundation.CGFloat
+    public let courtMiddleRatio: CoreFoundation.CGFloat
+    public let courtLowerRatio: CoreFoundation.CGFloat
+    public let faceShapeName: Swift.String
+    public let widthRatioLabel: Swift.String
+    public let widthRatioValues: Swift.String
+    public init(faceLeft: CoreFoundation.CGFloat, faceRight: CoreFoundation.CGFloat, faceTop: CoreFoundation.CGFloat, faceBottom: CoreFoundation.CGFloat, courtYs: [CoreFoundation.CGFloat], fiveEyeXs: [CoreFoundation.CGFloat], analysisPoints: [huaga_scan3d.HGFaceBeautyProportionAnalysis.AnalysisPoint], widthLines: [huaga_scan3d.HGFaceBeautyProportionAnalysis.WidthMeasureLine], eyeTicks: [huaga_scan3d.HGFaceBeautyProportionAnalysis.EyeTickLine], verticalLines: [huaga_scan3d.HGFaceBeautyProportionAnalysis.VerticalMeasureLine], measurements: [huaga_scan3d.HGFaceBeautyProportionAnalysis.Measurement], courtUpperRatio: CoreFoundation.CGFloat, courtMiddleRatio: CoreFoundation.CGFloat, courtLowerRatio: CoreFoundation.CGFloat, faceShapeName: Swift.String, widthRatioLabel: Swift.String, widthRatioValues: Swift.String)
+    public func resolvedGridHorizontalYs() -> [CoreFoundation.CGFloat]
+    public func resolvedGridVerticalXs() -> [CoreFoundation.CGFloat]
+    public func courtsFiveEyeHorizontalYs() -> [CoreFoundation.CGFloat]
+    public func courtsFiveEyeVerticalXs() -> [CoreFoundation.CGFloat]
+    public func courtsFiveEyeGridPoints() -> [huaga_scan3d.HGFaceBeautyProportionAnalysis.AnalysisPoint]
+    public var courtsProportionColonText: Swift.String {
+      get
+    }
+    public func eyeSegmentRatioAnchors() -> [(ratioText: Swift.String, xNorm: CoreFoundation.CGFloat, yNorm: CoreFoundation.CGFloat)]
+    public func widthSegmentLabelAnchors() -> [(title: Swift.String, ratioText: Swift.String, yNorm: CoreFoundation.CGFloat)]
+    public func courtSegmentLabelAnchors() -> [(title: Swift.String, ratioText: Swift.String, yNorm: CoreFoundation.CGFloat)]
+  }
+  public struct Output {
+    public let courtsFiveEyesPortrait: UIKit.UIImage?
+    public let otherAnalysisPortrait: UIKit.UIImage?
+    #if compiler(>=5.3) && $NonescapableTypes
+    public var annotatedPortrait: UIKit.UIImage? {
+      get
+    }
+    #endif
+    public let facePortrait: UIKit.UIImage?
+    public let courts: [Swift.Double]
+    public let eyes: [Swift.Double]
+    public let geometry: huaga_scan3d.HGFaceBeautyProportionAnalysis.GuideGeometry?
+    public let message: Swift.String?
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init(courtsFiveEyesPortrait: UIKit.UIImage?, otherAnalysisPortrait: UIKit.UIImage? = nil, facePortrait: UIKit.UIImage? = nil, courts: [Swift.Double], eyes: [Swift.Double], geometry: huaga_scan3d.HGFaceBeautyProportionAnalysis.GuideGeometry? = nil, message: Swift.String?)
+    #endif
+  }
+  public static func analyze(uprightPortrait: UIKit.UIImage) -> huaga_scan3d.HGFaceBeautyProportionAnalysis.Output
+  public static func formatRelativeRatio(_ value: Swift.Double, base: Swift.Double) -> Swift.String
+  public static func proportionColonString(_ values: [CoreFoundation.CGFloat]) -> Swift.String
+}
+public enum HGCameraPortraitImage {
+  public static let maxLongSidePixels: Swift.Int
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func uprightUIImage(from pixelBuffer: CoreVideo.CVPixelBuffer) -> UIKit.UIImage?
+  #endif
+}
+public enum HGCompareFaceMeshAlignment {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func estimateTransformToAlign(sourceThumbnail: UIKit.UIImage?, sourceContext: huaga_scan3d.HGContext, referenceThumbnail: UIKit.UIImage?, referenceContext: huaga_scan3d.HGContext) -> simd.simd_float4x4?
+  #endif
+}
+public struct HGOptionsConvert {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func stringToOptions<OptionsType>(jsonString: Swift.String) -> OptionsType? where OptionsType : Swift.Decodable
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func optionsToString<OptionsType>(options: OptionsType) -> Swift.String? where OptionsType : Swift.Encodable
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func mergeMeshFileFormat(into jsonString: Swift.String, meshFileFormat: Swift.String) -> Swift.String?
+  #endif
+}
+public enum HGDepthType : Swift.String, Swift.Codable {
+  case monocular
+  case stereo
+  case tof
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct HGTrackerOptions {
+  public enum Method : Swift.String, Swift.Codable {
+    case improved
+    case arkit
+    case face
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var method: huaga_scan3d.HGTrackerOptions.Method
+  public var gridWidth: Swift.Int32?
+  public var gridHeight: Swift.Int32?
+  public var initSigma: Swift.Double?
+  public var focalLengthScale: Swift.Double?
+  public var lensModel: Swift.String?
+  public var brownDistortion: huaga_scan3d.HGBrownDistortion?
+  public var fitBrownFromAppleLUT: Swift.Bool?
+  public var dedupKeyframePoseHistory: Swift.Bool?
+  public var depthType: huaga_scan3d.HGDepthType?
+  public var useDepthmapForPointInit: Swift.Bool?
+  public var useDepthmapForBundleAdjust: Swift.Bool?
+}
+extension huaga_scan3d.HGTrackerOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGBrownDistortion : Swift.Codable, Swift.Equatable {
+  public var k1: Swift.Double?
+  public var k2: Swift.Double?
+  public var k3: Swift.Double?
+  public var p1: Swift.Double?
+  public var p2: Swift.Double?
+  public init()
+  public static func == (a: huaga_scan3d.HGBrownDistortion, b: huaga_scan3d.HGBrownDistortion) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGStereoOptions {
+  public enum Method : Swift.String, Swift.Codable {
+    case none
+    case legacy
+    case improved
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var method: huaga_scan3d.HGStereoOptions.Method?
+  public var resolution: Swift.String?
+  public var resolutionLevel: Swift.Int?
+}
+extension huaga_scan3d.HGStereoOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGFusionOptions {
+  public enum Method : Swift.String, Swift.Codable {
+    case surfel
+    case surfelFace
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var method: huaga_scan3d.HGFusionOptions.Method?
+  public var depthTypes: Swift.Array<huaga_scan3d.HGDepthType>?
+  public var maxDepthErrorPercentage: Swift.Float?
+  public var maxAngleError: Swift.Float?
+  public var outlierConfidenceThreshold: Swift.Float?
+  public var geometricWeightInlierAngle: Swift.Float?
+  public var photometricInlierThreshold: Swift.Float?
+  public var maxDepth: Swift.Float?
+  public var useMask: Swift.Bool?
+  public var depthMaskErodeIterations: Swift.Int32?
+  public var depthLocalOutlierMaxRelativeError: Swift.Float?
+  public var depthLocalOutlierMinAbsoluteM: Swift.Float?
+  public var projectionBufferSubsampleFactor: Swift.Int32?
+  public var addOccluders: Swift.Bool?
+  public var isolatedPixelMinNumValid: Swift.Int32?
+  public var filterSpecularBrightness: Swift.Float?
+  public var clearConfidenceMaps: Swift.Bool?
+  public var clearMasks: Swift.Bool?
+  public var clearMonocularData: Swift.Bool?
+}
+extension huaga_scan3d.HGFusionOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+extension huaga_scan3d.HGFusionOptions {
+  public mutating func applyTrueDepthFaceTrackerSurfelPreset()
+}
+public struct HGMeshingOptions {
+  public enum Method : Swift.String, Swift.Codable {
+    case pointCloudTSDF
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public enum MeshType : Swift.String, Swift.Codable {
+    case legacy
+    case improved
+    case poisson
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public enum SimplificationQuality : Swift.String, Swift.Codable {
+    case low
+    case medium
+    case high
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var method: huaga_scan3d.HGMeshingOptions.Method?
+  public var meshType: huaga_scan3d.HGMeshingOptions.MeshType?
+  public var holeClosing: Swift.Bool?
+  public var meshCleanup: Swift.Bool?
+  public var meshSmoothing: Swift.Bool?
+  public var meshSimplification: huaga_scan3d.HGMeshingOptions.SimplificationQuality?
+  public var meshSimplificationThreshold: Swift.Float?
+  public var tsdfTraceDistance: Swift.Int32?
+  public var tsdfNumVoxels: Swift.Int32?
+  public var meshLaplacianSmoothingIt: Swift.Int32?
+  public var poissonOctreeDepth: Swift.Int32?
+  public var poissonPointWeight: Swift.Float?
+  public var poissonUniformGrid: Swift.Bool?
+  public var poissonTrimByDensity: Swift.Bool?
+  public var poissonTrimDensityQuantile: Swift.Float?
+}
+extension huaga_scan3d.HGMeshingOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGTexturingOptions {
+  public enum Method : Swift.String, Swift.Codable {
+    case none
+    case legacy
+    case improved
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public enum ImageQualityType : Swift.String, Swift.Codable {
+    case area
+    case gmi
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var method: huaga_scan3d.HGTexturingOptions.Method?
+  public var imageQualityType: huaga_scan3d.HGTexturingOptions.ImageQualityType?
+  public var forceOverrideMask: Swift.Bool?
+  public var trueDepthFaceTextureTuning: Swift.Bool?
+  public var photometricOutlierFilterMinNumViews: Swift.Int32?
+  public var photometricOutlierFilterThreshold: Swift.Double?
+  public var cosAngleThreshold: Swift.Float?
+  public var globalColorLevelingLambda: Swift.Float?
+  public var globalColorLevelingMaxCorrection: Swift.Float?
+  public var inputResolution: Swift.String?
+}
+extension huaga_scan3d.HGTexturingOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGScalingOptions {
+  public enum ObjectType : Swift.String, Swift.Codable {
+    case none
+    case rectangle
+    case paperSheet
+    case foambox
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var referenceObject: huaga_scan3d.HGScalingOptions.ObjectType?
+  public var height: Swift.Float?
+  public var width: Swift.Float?
+}
+extension huaga_scan3d.HGScalingOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGStoreOptions {
+  public enum ImageFormat : Swift.String, Swift.Codable {
+    case jpg
+    case png
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init()
+  public var storeRgbImages: Swift.Bool?
+  public var storeGrayImages: Swift.Bool?
+  public var storeMonocularDepthamps: Swift.Bool?
+  public var storeStereoDepthamps: Swift.Bool?
+  public var storeToFDepthamps: Swift.Bool?
+  public var storeMasks: Swift.Bool?
+  public var storeLandmarkFaceRegionMasks: Swift.Bool?
+  public var storeCameraJsons: Swift.Bool?
+  public var rgbImageFormat: huaga_scan3d.HGStoreOptions.ImageFormat?
+  public var grayImageFormat: huaga_scan3d.HGStoreOptions.ImageFormat?
+  public var maslImageFormat: huaga_scan3d.HGStoreOptions.ImageFormat?
+}
+extension huaga_scan3d.HGStoreOptions : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct HGMetadata {
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class SettingsTableViewController : UIKit.UITableViewController {
+  @_Concurrency.MainActor @preconcurrency public var settingsDelegate: (any huaga_scan3d.SettingsDelegate)?
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func didReceiveMemoryWarning()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewWillAppear(_ animated: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewWillDisappear(_ animated: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public func gatherSettingsChangesAndHandleThem()
+  @_Concurrency.MainActor @preconcurrency public func handleAllSettings() -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func numberOfSections(in tableView: UIKit.UITableView) -> Swift.Int
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func tableView(_ tableView: UIKit.UITableView, numberOfRowsInSection section: Swift.Int) -> Swift.Int
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func tableView(_ tableView: UIKit.UITableView, cellForRowAt indexPath: Foundation.IndexPath) -> UIKit.UITableViewCell
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func tableView(_ tableView: UIKit.UITableView, titleForHeaderInSection section: Swift.Int) -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func prepare(for segue: UIKit.UIStoryboardSegue, sender: Any?)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(style: UIKit.UITableView.Style)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class HGScreenUtils {
+  public static func getScreenRotationInAngles() -> Swift.Float
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func getRotatedImage(image: UIKit.UIImage, angles: Swift.Float) -> UIKit.UIImage?
+  #endif
+  @objc deinit
+}
+extension Foundation.NSNotification.Name {
+  public static let hgContextMeshDidChange: Foundation.Notification.Name
+}
+@_hasMissingDesignatedInitializers public class HGContext {
+  public var onMeshDidChange: (() -> Swift.Void)?
+  public func GetUuid() -> Swift.String
+  public func SetUuid(_ uuid: Swift.String)
+  public static func GenerateUuid() -> Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func load(path: Swift.String) -> huaga_scan3d.HGContext?
+  #endif
+  public func approximateOfflineNoseTipAnchor() -> Swift.SIMD3<Swift.Float>
+  #if compiler(>=5.3) && $NonescapableTypes
+  @discardableResult
+  public func applyFacePinchPreview(region: Swift.Int, anchorFaceWorldXYZ: Swift.SIMD3<Swift.Float>, displacementMeters: Swift.Float, radiusMeters: Swift.Float? = nil) -> Swift.Bool
+  #endif
+  @discardableResult
+  public func applyFacePinchPreview(anchorFaceWorldXYZ: Swift.SIMD3<Swift.Float>, displacementMeters: Swift.Float, radiusMeters: Swift.Float = 0.005) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setFacePinchDisplacement(forRegion region: Swift.Int, displacementMeters: Swift.Float, radiusMeters: Swift.Float? = nil)
+  #endif
+  public func approximateFacePinchAnchor(forRegion region: Swift.Int) -> Swift.SIMD3<Swift.Float>
+  public func setFacePinchAnchor(_ xyz: Swift.SIMD3<Swift.Float>, forRegion region: Swift.Int)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func facePinchAnchor(forRegion region: Swift.Int) -> Swift.SIMD3<Swift.Float>?
+  #endif
+  public func clearFacePinchAnchors()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @discardableResult
+  public func savePinchAnchorsToZip(_ zipPath: Swift.String, password: Swift.String? = nil) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @discardableResult
+  public func loadPinchAnchorsFromZip(_ zipPath: Swift.String, password: Swift.String? = nil) -> Swift.Bool
+  #endif
+  @discardableResult
+  public func savePinchExportsToFolder(_ folder: Swift.String, meshFileFormat: Swift.String = "glb") -> Swift.Bool
+  @discardableResult
+  public func loadPinchAnchorsFromFolder(_ folder: Swift.String) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func estimateFaceSimilarityTransform(to reference: huaga_scan3d.HGContext) -> simd.simd_float4x4?
+  #endif
+  public enum CompareFaceRegion : Swift.Int {
+    case eyes
+    case cheek
+    case contour
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.Int)
+    #endif
+    public typealias RawValue = Swift.Int
+    public var rawValue: Swift.Int {
+      get
+    }
+  }
+  public struct CompareHeatmapStats {
+    public let meanMm: Swift.Float
+    public let maxMm: Swift.Float
+    public let rmseMm: Swift.Float
+  }
+  public struct CompareContourXYOverlay {
+    public let reference: [Swift.SIMD3<Swift.Float>]
+    public let current: [Swift.SIMD3<Swift.Float>]
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @discardableResult
+  public func applyFaceCompareHeatmap(reference: huaga_scan3d.HGContext, alignmentTransform: simd.simd_float4x4, region: huaga_scan3d.HGContext.CompareFaceRegion, maxErrorMm: Swift.Float = 1.0) -> huaga_scan3d.HGContext.CompareHeatmapStats?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func buildCompareContourXYOverlay(reference: huaga_scan3d.HGContext, alignmentTransform: simd.simd_float4x4) -> huaga_scan3d.HGContext.CompareContourXYOverlay?
+  #endif
+  public struct FootDimensions : Swift.Codable, Swift.Equatable {
+    public var heelToToeLengthMeters: Swift.Float
+    public var ballWidthMeters: Swift.Float
+    public var heelToToeLengthMM: Swift.Float {
+      get
+    }
+    public var ballWidthMM: Swift.Float {
+      get
+    }
+    public static func == (a: huaga_scan3d.HGContext.FootDimensions, b: huaga_scan3d.HGContext.FootDimensions) -> Swift.Bool
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  @discardableResult
+  public func setFootSegmentationMask(frameId: Swift.Int64 = 0, width: Swift.Int32, height: Swift.Int32, maskBytes: Foundation.Data) -> Swift.Bool
+  @discardableResult
+  public func applyFootSoleGuideMask(frameId: Swift.Int64 = 0, imageWidth: Swift.Int, imageHeight: Swift.Int, centerNormalized: CoreFoundation.CGPoint, radiusXNormalized: CoreFoundation.CGFloat, radiusYNormalized: CoreFoundation.CGFloat) -> Swift.Bool
+  @discardableResult
+  public func runFootSoleSegmentationAndRemesh(frameId: Swift.Int64 = 0) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func measureFootDimensions(frameId: Swift.Int64 = 0) -> huaga_scan3d.HGContext.FootDimensions?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @discardableResult
+  public func buildDenseNailSurface(fromSegmentation frameId: Swift.Int64 = 0, modelPath: Swift.String = "") -> Swift.Int?
+  #endif
+  @objc deinit
+}
+@_Concurrency.MainActor @preconcurrency public struct HGNavigationViewConfig : SwiftUI.UIViewControllerRepresentable {
+  @_Concurrency.MainActor @preconcurrency public init(_ configure: @escaping (UIKit.UINavigationController) -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency public func makeUIViewController(context: SwiftUI.UIViewControllerRepresentableContext<huaga_scan3d.HGNavigationViewConfig>) -> UIKit.UIViewController
+  @_Concurrency.MainActor @preconcurrency public func updateUIViewController(_ uiViewController: UIKit.UIViewController, context: SwiftUI.UIViewControllerRepresentableContext<huaga_scan3d.HGNavigationViewConfig>)
+  public typealias Body = Swift.Never
+  public typealias Coordinator = Swift.Void
+  public typealias UIViewControllerType = UIKit.UIViewController
+}
+extension SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public func enableSwipeBack() -> some SwiftUICore.View
+  
+  @_Concurrency.MainActor @preconcurrency public func syncNavigationPop(isActive: SwiftUICore.Binding<Swift.Bool>) -> some SwiftUICore.View
+  
+  @_Concurrency.MainActor @preconcurrency public func syncNavigationPop(onPop: @escaping () -> Swift.Void) -> some SwiftUICore.View
+  
+  @_Concurrency.MainActor @preconcurrency public func edgeSwipeToPop(edgeWidth: CoreFoundation.CGFloat = 30, triggerTranslation: CoreFoundation.CGFloat = 80, perform: @escaping () -> Swift.Void) -> some SwiftUICore.View
+  
+}
+@available(iOS 13.0, *)
+@_Concurrency.MainActor @preconcurrency public struct HGActivityIndicator : SwiftUI.UIViewRepresentable {
+  @SwiftUICore.Binding @_projectedValueProperty($isAnimating) @_Concurrency.MainActor @preconcurrency public var isAnimating: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    nonmutating set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    nonmutating _modify
+  }
+  @_Concurrency.MainActor @preconcurrency public var $isAnimating: SwiftUICore.Binding<Swift.Bool> {
+    get
+  }
+  @_Concurrency.MainActor @preconcurrency public let style: UIKit.UIActivityIndicatorView.Style
+  @_Concurrency.MainActor @preconcurrency public init(isAnimating: SwiftUICore.Binding<Swift.Bool>, style: UIKit.UIActivityIndicatorView.Style)
+  @_Concurrency.MainActor @preconcurrency public func makeUIView(context: huaga_scan3d.HGActivityIndicator.Context) -> UIKit.UIActivityIndicatorView
+  @_Concurrency.MainActor @preconcurrency public func updateUIView(_ uiView: UIKit.UIActivityIndicatorView, context: huaga_scan3d.HGActivityIndicator.Context)
+  @_Concurrency.MainActor @preconcurrency public func configure(_ uiView: (UIKit.UIActivityIndicatorView) -> Swift.Void) -> some SwiftUICore.View
+  
+  @available(iOS 13.0, *)
+  public typealias Body = Swift.Never
+  @available(iOS 13.0, *)
+  public typealias Coordinator = Swift.Void
+  @available(iOS 13.0, *)
+  public typealias UIViewType = UIKit.UIActivityIndicatorView
+}
+public protocol SettingsDelegate {
+  func handleSettingsChange(key: Swift.String, value: Any) -> Swift.Bool
+  func handleSettingsChangeDone(value: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
+  func initializeSectionData() -> [huaga_scan3d.SettingsSectionObject]?
+  #endif
+}
+@_hasMissingDesignatedInitializers public class HGBoundingBox {
+  public func getDimensions() -> simd.simd_float3
+  public func getPosition() -> simd.simd_float3
+  public func getOrientationAsAngleAxis() -> simd.simd_float3
+  @objc deinit
+}
+public class SettingsSectionObject {
+  public init(title: Swift.String, rows: [huaga_scan3d.SettingsRowObject])
+  @objc deinit
+}
+@available(iOS 13.0, *)
+@_Concurrency.MainActor @preconcurrency public struct HGProgressBar : SwiftUI.UIViewRepresentable {
+  @SwiftUICore.Binding @_projectedValueProperty($value) @_Concurrency.MainActor @preconcurrency public var value: Swift.Float {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    nonmutating set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    nonmutating _modify
+  }
+  @_Concurrency.MainActor @preconcurrency public var $value: SwiftUICore.Binding<Swift.Float> {
+    get
+  }
+  @_Concurrency.MainActor @preconcurrency public init(value: SwiftUICore.Binding<Swift.Float>)
+  @_Concurrency.MainActor @preconcurrency public func makeUIView(context: huaga_scan3d.HGProgressBar.Context) -> UIKit.UIProgressView
+  @_Concurrency.MainActor @preconcurrency public func updateUIView(_ uiView: UIKit.UIProgressView, context: huaga_scan3d.HGProgressBar.Context)
+  @_Concurrency.MainActor @preconcurrency public func configure(_ uiView: (UIKit.UIProgressView) -> Swift.Void) -> some SwiftUICore.View
+  
+  @available(iOS 13.0, *)
+  public typealias Body = Swift.Never
+  @available(iOS 13.0, *)
+  public typealias Coordinator = Swift.Void
+  @available(iOS 13.0, *)
+  public typealias UIViewType = UIKit.UIProgressView
+}
+@_Concurrency.MainActor @preconcurrency public struct HGDefaultSettingsView : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public init(scanController: huaga_scan3d.HGScanController, settings: huaga_scan3d.HGDefaultSettings)
+  @_Concurrency.MainActor @preconcurrency public func getCurrentCameraLenses() -> [huaga_scan3d.HGDefaultSettings.Lenses]
+  @_Concurrency.MainActor @preconcurrency public func getCurrentDepthSensors() -> [huaga_scan3d.HGDefaultSettings.DepthSensors]
+  @_Concurrency.MainActor @preconcurrency public func generateContent() -> some SwiftUICore.View
+  
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12huaga_scan3d21HGDefaultSettingsViewV4bodyQrvp", 0) __
+}
+extension huaga_scan3d.HGScanController {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func storeModelLocal(options: huaga_scan3d.HGStoreOptions? = nil, folder: Swift.String? = nil, modelName: Swift.String? = nil, meshFileFormat: Swift.String? = nil) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func storeModelLocalZip(options: huaga_scan3d.HGStoreOptions? = nil, folder: Swift.String? = nil, modelName: Swift.String? = nil, password: Swift.String? = nil, meshFileFormat: Swift.String? = nil) -> Swift.Bool
+  #endif
+}
+public struct ScanGuidanceSnapshot : Swift.Equatable {
+  public var anglesValid: Swift.Bool
+  public var angleHorizontal: Swift.Float
+  public var angleVertical: Swift.Float
+  public var completenessForehead: Swift.Float
+  public var completenessLeftCheek: Swift.Float
+  public var completenessRightCheek: Swift.Float
+  public var completenessChin: Swift.Float
+  public static func == (a: huaga_scan3d.ScanGuidanceSnapshot, b: huaga_scan3d.ScanGuidanceSnapshot) -> Swift.Bool
+}
+@objc @_inheritsConvenienceInitializers public class HGFaceScanController : huaga_scan3d.HGScanController {
+  public enum PlacementHint {
+    case good
+    case placeInTarget
+    case nearer
+    case furtherAway
+    case unknown
+    public static func == (a: huaga_scan3d.HGFaceScanController.PlacementHint, b: huaga_scan3d.HGFaceScanController.PlacementHint) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public var facePlacementRelativeWidth: Swift.Float
+  public var facePlacementRelativeHeight: Swift.Float
+  public var facePlacementTolerance: Swift.Float
+  @Combine.Published @_projectedValueProperty($placementHint) public var placementHint: huaga_scan3d.HGFaceScanController.PlacementHint {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $placementHint: Combine.Published<huaga_scan3d.HGFaceScanController.PlacementHint>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($guidanceSnapshot) public var guidanceSnapshot: huaga_scan3d.ScanGuidanceSnapshot {
+    get
+  }
+  public var $guidanceSnapshot: Combine.Published<huaga_scan3d.ScanGuidanceSnapshot>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($faceYaw) public var faceYaw: Swift.Float {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $faceYaw: Combine.Published<Swift.Float>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public var anglesValid: Swift.Bool {
+    get
+  }
+  public var angleHorizontal: Swift.Float {
+    get
+  }
+  public var angleVertical: Swift.Float {
+    get
+  }
+  public var completenessForehead: Swift.Float {
+    get
+  }
+  public var completenessLeftCheek: Swift.Float {
+    get
+  }
+  public var completenessRightCheek: Swift.Float {
+    get
+  }
+  public var completenessChin: Swift.Float {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($faceLandmarkOverlayStrokes) public var faceLandmarkOverlayStrokes: [huaga_scan3d.HGFaceLandmarkDrawingStroke] {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $faceLandmarkOverlayStrokes: Combine.Published<[huaga_scan3d.HGFaceLandmarkDrawingStroke]>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($landmarkVisionBufferAspect) public var landmarkVisionBufferAspect: CoreFoundation.CGFloat {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $landmarkVisionBufferAspect: Combine.Published<CoreFoundation.CGFloat>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public var displayFaceLandmarkOverlayEnabled: Swift.Bool {
+    get
+    set
+  }
+  @Combine.Published @_projectedValueProperty($noseTipPinchGuideActive) public var noseTipPinchGuideActive: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  public var $noseTipPinchGuideActive: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($pinchGuideMarkersVisible) public var pinchGuideMarkersVisible: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $pinchGuideMarkersVisible: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public enum FacePinchGuideKind {
+    case nose
+    case noseDual
+    case eyebrows
+    case cheeks
+    case eyes
+    case chin
+    public static func == (a: huaga_scan3d.HGFaceScanController.FacePinchGuideKind, b: huaga_scan3d.HGFaceScanController.FacePinchGuideKind) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @Combine.Published @_projectedValueProperty($pinchGuideKind) public var pinchGuideKind: huaga_scan3d.HGFaceScanController.FacePinchGuideKind {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $pinchGuideKind: Combine.Published<huaga_scan3d.HGFaceScanController.FacePinchGuideKind>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public static let facePinchRegionNose: Swift.Int
+  public static let facePinchRegionNoseBridge: Swift.Int
+  public static let facePinchRegionEyebrowLeft: Swift.Int
+  public static let facePinchRegionEyebrowRight: Swift.Int
+  public static let facePinchRegionCheekLeft: Swift.Int
+  public static let facePinchRegionCheekRight: Swift.Int
+  public static let facePinchRegionEye: Swift.Int
+  public static let facePinchRegionEyeLeft: Swift.Int
+  public static let facePinchRegionEyeRight: Swift.Int
+  public static let facePinchRegionChin: Swift.Int
+  public static let facePinchDefaultRadiusNoseMeters: Swift.Float
+  public static let facePinchDefaultRadiusNoseBridgeMeters: Swift.Float
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func resolvedPinchRadiusMeters(forRegion region: Swift.Int, override: Swift.Float? = nil) -> Swift.Float?
+  #endif
+  @Combine.Published @_projectedValueProperty($noseTipPinchDisplacementAlongNormalMeters) public var noseTipPinchDisplacementAlongNormalMeters: Swift.Float {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $noseTipPinchDisplacementAlongNormalMeters: Combine.Published<Swift.Float>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($facePinchDisplacementMetersByRegion) public var facePinchDisplacementMetersByRegion: [Swift.Int : Swift.Float] {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $facePinchDisplacementMetersByRegion: Combine.Published<[Swift.Int : Swift.Float]>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($noseTipGuideWorldPositionFaceFrame) public var noseTipGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $noseTipGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($noseBridgeGuideWorldPositionFaceFrame) public var noseBridgeGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $noseBridgeGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($leftEyebrowGuideWorldPositionFaceFrame) public var leftEyebrowGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $leftEyebrowGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($rightEyebrowGuideWorldPositionFaceFrame) public var rightEyebrowGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $rightEyebrowGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($leftCheekGuideWorldPositionFaceFrame) public var leftCheekGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $leftCheekGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($rightCheekGuideWorldPositionFaceFrame) public var rightCheekGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $rightCheekGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($leftEyePinchGuideWorldPositionFaceFrame) public var leftEyePinchGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $leftEyePinchGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($rightEyePinchGuideWorldPositionFaceFrame) public var rightEyePinchGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $rightEyePinchGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($chinGuideWorldPositionFaceFrame) public var chinGuideWorldPositionFaceFrame: Swift.SIMD3<Swift.Float>? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $chinGuideWorldPositionFaceFrame: Combine.Published<Swift.SIMD3<Swift.Float>?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($lastPortraitLandmarksSyntheticExtendedNormalized) public var lastPortraitLandmarksSyntheticExtendedNormalized: [CoreFoundation.CGPoint]? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $lastPortraitLandmarksSyntheticExtendedNormalized: Combine.Published<[CoreFoundation.CGPoint]?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($beautyAnalysisPortraitSource) public var beautyAnalysisPortraitSource: UIKit.UIImage? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $beautyAnalysisPortraitSource: Combine.Published<UIKit.UIImage?>.Publisher {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($beautyAnalysisOutput) public var beautyAnalysisOutput: huaga_scan3d.HGFaceBeautyProportionAnalysis.Output? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var $beautyAnalysisOutput: Combine.Published<huaga_scan3d.HGFaceBeautyProportionAnalysis.Output?>.Publisher {
+    get
+  }
+  #endif
+  public func refreshNoseTipGuideOverlayFromCachedLandmarksIfPossible()
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func applyFacePinchDisplacementPreview(region: Swift.Int, displacementMeters: Swift.Float, radiusMeters: Swift.Float? = nil)
+  #endif
+  public func applyNoseTipPinchDisplacementPreview(landmarkIndex: Swift.Int, displacementMeters: Swift.Float)
+  public func refreshNoseTipGuideWorldPositionFromTrackerIfNeeded()
+  public func refreshNoseBridgeGuideWorldPositionFromTrackerIfNeeded()
+  public func refreshEyebrowGuideWorldPositionsFromTrackerIfNeeded()
+  public func refreshEyePinchGuideWorldPositionsFromTrackerIfNeeded()
+  public func refreshChinGuideWorldPositionFromTrackerIfNeeded()
+  public func refreshCheekGuideWorldPositionsFromTrackerIfNeeded()
+  public func persistFacePinchAnchorsToContext()
+  @objc override dynamic public init()
+  @Combine.Published @_projectedValueProperty($speedValid) public var speedValid: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $speedValid: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($speed) public var speed: Swift.Float {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $speed: Combine.Published<Swift.Float>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  override open func reset()
+  override open func stopScan()
+  public func prepareFaceLandmarkerResourcesIfNeeded()
+  #if compiler(>=5.3) && $NonescapableTypes
+  override open func onCameraFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  override open func processFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, depthBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  override open func processFrame(_ imageBuffer: CoreVideo.CVPixelBuffer?, depthBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3, rotation: simd.simd_float3x3, translation: simd.simd_float3)
+  #endif
+  override open func processMeshing()
+  override open func processTexturing()
+  override public func storeModel() -> Swift.Bool
+  @objc deinit
+}
+public class HGViewPicker {
+  public init(viewController: huaga_scan3d.ScanViewController)
+  public func add(view: huaga_scan3d.HGView)
+  public func pickPoint(x: Swift.Int32, y: Swift.Int32) -> (hit: Swift.Bool, x: Swift.Float, y: Swift.Float, z: Swift.Float)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func pickView(x: Swift.Int32, y: Swift.Int32) -> huaga_scan3d.HGView?
+  #endif
+  @objc deinit
+}
+public class SettingsRowObject {
+  public init(key: Swift.String, title: Swift.String, currentValue: Any, enabled: Swift.Bool = true, volatile: Swift.Bool = false)
+  @objc deinit
+}
+public class BooleanSettingsRowObject : huaga_scan3d.SettingsRowObject {
+  public init(key: Swift.String, title: Swift.String, defaultValue: Swift.Bool, enabled: Swift.Bool = true, volatile: Swift.Bool = false)
+  @objc deinit
+}
+public class DetailSettingsRowObject : huaga_scan3d.SettingsRowObject {
+  public init(key: Swift.String, title: Swift.String, entries: [Swift.String], values: [Swift.String], defaultValue: Swift.String, enabled: Swift.Bool = true, volatile: Swift.Bool = false)
+  @objc deinit
+}
+public struct HGOfflinePinchGuideState : Swift.Equatable {
+  public var active: Swift.Bool
+  public var kind: huaga_scan3d.HGFaceScanController.FacePinchGuideKind
+  public var nose: Swift.SIMD3<Swift.Float>?
+  public var noseBridge: Swift.SIMD3<Swift.Float>?
+  public var leftEyebrow: Swift.SIMD3<Swift.Float>?
+  public var rightEyebrow: Swift.SIMD3<Swift.Float>?
+  public var leftCheek: Swift.SIMD3<Swift.Float>?
+  public var rightCheek: Swift.SIMD3<Swift.Float>?
+  public var leftEye: Swift.SIMD3<Swift.Float>?
+  public var rightEye: Swift.SIMD3<Swift.Float>?
+  public init()
+  public static func == (a: huaga_scan3d.HGOfflinePinchGuideState, b: huaga_scan3d.HGOfflinePinchGuideState) -> Swift.Bool
+}
+@_Concurrency.MainActor @preconcurrency public struct HGScanView : SwiftUI.UIViewControllerRepresentable {
+  public enum SurfaceRenderMode {
+    case hidden
+    case diffuseShading
+    case stabilityAge
+    case color
+    case wireframe
+    case indoorScan
+    case heatmap
+    public static func == (a: huaga_scan3d.HGScanView.SurfaceRenderMode, b: huaga_scan3d.HGScanView.SurfaceRenderMode) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(context: huaga_scan3d.HGContext, surfaceRenderMode: SwiftUICore.Binding<huaga_scan3d.HGScanView.SurfaceRenderMode>, displayAxis: SwiftUICore.Binding<Swift.Bool>, offlineClearColorRGBA: (Swift.Float, Swift.Float, Swift.Float, Swift.Float)? = nil, offlineInspectZoomScale: Swift.Double? = nil, offlinePinchGuideWorldXYZ: SwiftUICore.Binding<Swift.SIMD3<Swift.Float>?>? = nil, offlinePinchGuideState: SwiftUICore.Binding<huaga_scan3d.HGOfflinePinchGuideState>? = nil, trackballSyncHub: huaga_scan3d.HGTrackballSyncHub? = nil, isTrackballSyncLeader: Swift.Bool = true, allowsTrackballInteraction: Swift.Bool = true, meshAlignmentTransform: simd.simd_float4x4? = nil, trackballSyncRevision: Swift.Int = 0, compareContourXYOverlay: huaga_scan3d.HGContext.CompareContourXYOverlay? = nil, compareContourOverlayRevision: Swift.Int = 0, layoutViewportSize: CoreFoundation.CGSize? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(context: huaga_scan3d.HGContext, surfaceRenderMode: SwiftUICore.Binding<huaga_scan3d.HGScanView.SurfaceRenderMode>, displayAxis: SwiftUICore.Binding<Swift.Bool>, meshInspectViewAngle: SwiftUICore.Binding<huaga_scan3d.HGScanController.MeshInspectViewAngle>, meshInspectPresetRevision: SwiftUICore.Binding<Swift.Int>, offlineClearColorRGBA: (Swift.Float, Swift.Float, Swift.Float, Swift.Float)? = nil, offlineInspectZoomScale: Swift.Double? = nil, offlinePinchGuideWorldXYZ: SwiftUICore.Binding<Swift.SIMD3<Swift.Float>?>? = nil, offlinePinchGuideState: SwiftUICore.Binding<huaga_scan3d.HGOfflinePinchGuideState>? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(scanController: huaga_scan3d.HGScanController, surfaceRenderMode: SwiftUICore.Binding<huaga_scan3d.HGScanView.SurfaceRenderMode>, displayMapPoints: SwiftUICore.Binding<Swift.Bool>, displayAxis: SwiftUICore.Binding<Swift.Bool>, displayMask: SwiftUICore.Binding<Swift.Bool>, maskImage: SwiftUICore.Binding<UIKit.UIImage?>)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(scanController: huaga_scan3d.HGScanController, surfaceRenderMode: SwiftUICore.Binding<huaga_scan3d.HGScanView.SurfaceRenderMode>, dimmCameraImage: SwiftUICore.Binding<Swift.Bool>, displayMapPoints: SwiftUICore.Binding<Swift.Bool>, displayAxis: SwiftUICore.Binding<Swift.Bool>, displayEllipse: SwiftUICore.Binding<Swift.Bool>, displayMask: SwiftUICore.Binding<Swift.Bool>, maskImage: SwiftUICore.Binding<UIKit.UIImage?>, streamingTsdfView: huaga_scan3d.HGStreamingTsdfView? = nil, allowsTrackballPanTranslation: Swift.Bool = true)
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func makeUIViewController(context: huaga_scan3d.HGScanView.Context) -> UIKit.UIViewController
+  @_Concurrency.MainActor @preconcurrency public func updateUIViewController(_ uiVC: UIKit.UIViewController, context: huaga_scan3d.HGScanView.Context)
+  @_Concurrency.MainActor @preconcurrency public func makeCoordinator() -> huaga_scan3d.HGScanView.Coordinator
+  @objc @_Concurrency.MainActor @preconcurrency open class Coordinator : ObjectiveC.NSObject, UIKit.UIGestureRecognizerDelegate {
+    @_Concurrency.MainActor @preconcurrency weak public var scanController: huaga_scan3d.HGScanController?
+    @_Concurrency.MainActor @preconcurrency weak public var context: huaga_scan3d.HGContext?
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_Concurrency.MainActor @preconcurrency public init(scanController: huaga_scan3d.HGScanController?, context: huaga_scan3d.HGContext?, streamingTsdfView: huaga_scan3d.HGStreamingTsdfView? = nil, cameraViewClearColor: (r: Swift.Float, g: Swift.Float, b: Swift.Float, a: Swift.Float)? = nil, offlineClearColor: (r: Swift.Float, g: Swift.Float, b: Swift.Float, a: Swift.Float)? = nil, offlineInspectZoomScale: Swift.Double? = nil)
+    #endif
+    @objc deinit
+    @_Concurrency.MainActor @preconcurrency public func syncOfflineContextIdentityIfNeeded()
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_Concurrency.MainActor @preconcurrency public func syncOfflinePinchGuideMarkers(state: huaga_scan3d.HGOfflinePinchGuideState?, legacySinglePosition: Swift.SIMD3<Swift.Float>?)
+    #endif
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_Concurrency.MainActor @preconcurrency public func syncOfflinePinchGuideMarker(position: Swift.SIMD3<Swift.Float>?)
+    #endif
+    @_Concurrency.MainActor @preconcurrency public func applyStandaloneContextChrome()
+    @_Concurrency.MainActor @preconcurrency public func bootstrapOfflineGalleryInspectIfNeeded(viewSize: CoreFoundation.CGSize = .zero)
+    @_Concurrency.MainActor @preconcurrency public func setViewController(_ viewController: UIKit.UIViewController)
+    @_Concurrency.MainActor @preconcurrency public func publishTrackballSyncIfLeader()
+    @_Concurrency.MainActor @preconcurrency public func applyTrackballSyncIfFollower(syncRevision: Swift.Int)
+    @_Concurrency.MainActor @preconcurrency public func applyMeshAlignmentTransformIfNeeded()
+    @_Concurrency.MainActor @preconcurrency @objc public func gestureRecognizer(_ gestureRecognizer: UIKit.UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIKit.UIGestureRecognizer) -> Swift.Bool
+    @_Concurrency.MainActor @preconcurrency public func applyDisplayModes(dimmCameraImage: Swift.Bool, displayMapPoints: Swift.Bool, displayAxis: Swift.Bool)
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_Concurrency.MainActor @preconcurrency public func applyDisplayMask(displayMask: Swift.Bool, maskImage: UIKit.UIImage?)
+    #endif
+    @_Concurrency.MainActor @preconcurrency open func applySurfaceRenderMode(surfaceRenderMode: huaga_scan3d.HGScanView.SurfaceRenderMode)
+    @_Concurrency.MainActor @preconcurrency public func applyObservedStates()
+    @_Concurrency.MainActor @preconcurrency public func consumeMeshInspectViewRequest()
+    @_Concurrency.MainActor @preconcurrency public func applyContextMeshInspectViewAngle(_ angle: huaga_scan3d.HGScanController.MeshInspectViewAngle, revision: Swift.Int)
+    @_Concurrency.MainActor @preconcurrency public func addView(_ view: huaga_scan3d.HGView)
+    @_Concurrency.MainActor @preconcurrency open func initializeViews()
+  }
+  public typealias Body = Swift.Never
+  public typealias UIViewControllerType = UIKit.UIViewController
+}
+final public class HGTrackballSyncHub : Combine.ObservableObject {
+  @Combine.Published @_projectedValueProperty($pose) final public var pose: simd.simd_float4x4 {
+    get
+  }
+  final public var $pose: Combine.Published<simd.simd_float4x4>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($center) final public var center: simd.simd_float3 {
+    get
+  }
+  final public var $center: Combine.Published<simd.simd_float3>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($revision) final public var revision: Swift.Int {
+    get
+  }
+  final public var $revision: Combine.Published<Swift.Int>.Publisher {
+    get
+  }
+  public init()
+  final public func update(pose: simd.simd_float4x4, center: simd.simd_float3)
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class HGIndoorScanView : huaga_scan3d.HGView {
+  public enum ColorMode {
+    case uniform
+    case vertexColor
+    case texture
+    public static func == (a: huaga_scan3d.HGIndoorScanView.ColorMode, b: huaga_scan3d.HGIndoorScanView.ColorMode) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(context: @escaping () -> huaga_scan3d.HGContext?)
+  #endif
+  public init(scanController: huaga_scan3d.HGScanController)
+  public func updateMesh(from context: huaga_scan3d.HGContext)
+  public func updateMeshFromScanController()
+  public func setWireframeEnabled(_ enabled: Swift.Bool)
+  public func getWireframeEnabled() -> Swift.Bool
+  public func setWireframeColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float)
+  public func setWireframeWidth(_ width: Swift.Float)
+  public func setInvalidColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float)
+  public func setConfidenceThreshold(_ threshold: Swift.Float)
+  public func setInvalidRegionEnabled(_ enabled: Swift.Bool)
+  public func getInvalidRegionEnabled() -> Swift.Bool
+  public func setColorMode(_ mode: huaga_scan3d.HGIndoorScanView.ColorMode)
+  public func getColorMode() -> huaga_scan3d.HGIndoorScanView.ColorMode
+  public func setUniformColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float)
+  public func setDiffuseEnabled(_ enabled: Swift.Bool)
+  public func setSpecularEnabled(_ enabled: Swift.Bool)
+  public func setLightDirection(_ direction: simd.simd_float3)
+  public func setShininess(_ shininess: Swift.Float)
+  public func setConfidenceData(_ confidence: [Swift.Float])
+  @objc deinit
+}
+public struct HGStreamingTsdfOptions {
+  public var voxelSize: Swift.Float
+  public var gridResolution: Swift.SIMD3<Swift.Int32>
+  public var maxDepth: Swift.Float
+  public var minDepth: Swift.Float
+  public var truncationDistance: Swift.Int
+  public var blockSize: Swift.Int
+  public var showWireframe: Swift.Bool
+  public var wireframeColor: Swift.SIMD4<Swift.Float>
+  public var wireframeWidth: Swift.Float
+  public var showInvalidRegions: Swift.Bool
+  public var invalidColor: Swift.SIMD4<Swift.Float>
+  public init()
+}
+public struct HGStreamingTsdfStats {
+  public let numBlocks: Swift.Int
+  public let numTriangles: Swift.Int
+  public let numVertices: Swift.Int
+  public let numDirtyBlocks: Swift.Int
+  public let coveragePercentage: Swift.Float
+}
+public class HGStreamingTsdf {
+  public var isInitialized: Swift.Bool {
+    get
+  }
+  public init()
+  @discardableResult
+  public func initialize(options: huaga_scan3d.HGStreamingTsdfOptions = HGStreamingTsdfOptions(), gridOrigin: Swift.SIMD3<Swift.Float> = .zero) -> Swift.Bool
+  public func reset()
+  public func integrateDepthFrame(depth: Swift.UnsafePointer<Swift.Float>, width: Swift.Int, height: Swift.Int, cameraPose: simd.simd_float4x4, fx: Swift.Float, fy: Swift.Float, cx: Swift.Float, cy: Swift.Float)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func integrateDepthFrameWithColor(depth: Swift.UnsafePointer<Swift.Float>, color: Swift.UnsafePointer<Swift.UInt8>?, width: Swift.Int, height: Swift.Int, cameraPose: simd.simd_float4x4, fx: Swift.Float, fy: Swift.Float, cx: Swift.Float, cy: Swift.Float)
+  #endif
+  public func updateGPUBuffers()
+  public func render(projection: simd.simd_float4x4, modelView: simd.simd_float4x4)
+  public func getStats() -> huaga_scan3d.HGStreamingTsdfStats
+  public func setWireframeEnabled(_ enabled: Swift.Bool)
+  public func setInvalidRegionsEnabled(_ enabled: Swift.Bool)
+  public func setWireframeColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float = 1.0)
+  public func setInvalidColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float = 1.0)
+  @objc deinit
+}
+extension huaga_scan3d.HGStreamingTsdf {
+  public static func forIndoorScanning(roomSize: Swift.SIMD3<Swift.Float> = SIMD3(5, 5, 3), voxelSize: Swift.Float = 0.04) -> huaga_scan3d.HGStreamingTsdf
+}
+@_hasMissingDesignatedInitializers public class HGStreamingTsdfView : huaga_scan3d.HGView {
+  public init(streamingTsdf: huaga_scan3d.HGStreamingTsdf)
+  public func setWireframeEnabled(_ enabled: Swift.Bool)
+  public func setInvalidRegionsEnabled(_ enabled: Swift.Bool)
+  public func setWireframeColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float = 1.0)
+  public func setInvalidColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float = 1.0)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class HGView {
+  public func reset()
+  public func isVisible() -> Swift.Bool
+  public func setVisible(status: Swift.Bool)
+  public func setPickable(status: Swift.Bool)
+  public func add(view: huaga_scan3d.HGView)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class HGBoxView : huaga_scan3d.HGView {
+  public init()
+  public func setFrom(context: huaga_scan3d.HGContext)
+  public func setFrom(boundingBox: huaga_scan3d.HGBoundingBox)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class HGCubeView : huaga_scan3d.HGView {
+  public enum RenderType {
+    case points, lines, triangles
+    public static func == (a: huaga_scan3d.HGCubeView.RenderType, b: huaga_scan3d.HGCubeView.RenderType) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public init(scale: Swift.Float, w_x: Swift.Float, w_y: Swift.Float, w_z: Swift.Float)
+  public func setRenderType(type: huaga_scan3d.HGCubeView.RenderType)
+  public func setColor(red: Swift.Float, green: Swift.Float, blue: Swift.Float, alpha: Swift.Float)
+  @objc deinit
+}
+public protocol LocalizableName {
+  var localizedName: SwiftUICore.LocalizedStringKey { get }
+}
+@_Concurrency.MainActor @preconcurrency public struct HGSettingsToggleView : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public init(description: Swift.String, selection: SwiftUICore.Binding<Swift.Bool>)
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12huaga_scan3d20HGSettingsToggleViewV4bodyQrvp", 0) __
+}
+@_Concurrency.MainActor @preconcurrency public struct HGSettingsArrayEnumPickerView<ValueType> : SwiftUICore.View where ValueType : Swift.Hashable, ValueType : huaga_scan3d.LocalizableName {
+  @_Concurrency.MainActor @preconcurrency public init(description: Swift.String, selection: SwiftUICore.Binding<ValueType>, values: [ValueType])
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12huaga_scan3d29HGSettingsArrayEnumPickerViewV4bodyQrvp", 0) __<ValueType>
+}
+public enum HGScanState {
+  case idle
+  case scanning
+  case waitForDenseDone
+  case denseDone
+  case waitForMeshDone
+  case waitForTextureDone
+  case finished
+  public static func == (a: huaga_scan3d.HGScanState, b: huaga_scan3d.HGScanState) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum HGSyncError {
+  case generic
+  case network
+  case server
+  public static func == (a: huaga_scan3d.HGSyncError, b: huaga_scan3d.HGSyncError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class ScanViewController : UIKit.UIViewController, UIKit.UIGestureRecognizerDelegate, huaga_scan3d.SettingsDelegate {
+  public class HuagaCloudCredentials {
+    public var mUrl: Swift.String
+    public var mKey: Swift.String
+    public init()
+    @objc deinit
+  }
+  @_Concurrency.MainActor @preconcurrency public static var credentials: huaga_scan3d.ScanViewController.HuagaCloudCredentials
+  @_Concurrency.MainActor @preconcurrency weak public var settingsViewController: huaga_scan3d.SettingsTableViewController?
+  @_Concurrency.MainActor @preconcurrency public var state: huaga_scan3d.HGScanState
+  @_Concurrency.MainActor @preconcurrency public var storeOptions: Foundation.NSMutableDictionary?
+  public enum EventType {
+    case trackingProgress, keyframeAdded, mapReset, denseProgress, meshingProgress, texturingProgress
+    public static func == (a: huaga_scan3d.ScanViewController.EventType, b: huaga_scan3d.ScanViewController.EventType) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @_Concurrency.MainActor @preconcurrency @objc convenience dynamic public init()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @objc deinit
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func viewDidLoad()
+  @_Concurrency.MainActor @preconcurrency public func handleCameraAuthorization(closure: @escaping (Swift.Bool) -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency @objc public func gestureRecognizer(_ gestureRecognizer: UIKit.UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIKit.UIGestureRecognizer) -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public func startCameraStream()
+  @_Concurrency.MainActor @preconcurrency public func stopCameraStream()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func onCameraDataAvailable(_ imageBuffer: CoreVideo.CVPixelBuffer?, depthBuffer: CoreVideo.CVPixelBuffer?, intrinsic: simd.simd_float3x3)
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func getCurrentContext() -> huaga_scan3d.HGContext
+  @_Concurrency.MainActor @preconcurrency public func loadSyntheticData() -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public func getCurrentTimestamp() -> Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func storeModel(email: Swift.String, modelName: Swift.String? = nil, multiPart: Swift.Bool? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func syncModels(usingMobileData: Swift.Bool = false, progress: ((Swift.UInt, Swift.UInt) -> Swift.Void)? = nil, modelFinished: ((Swift.String) -> Swift.Void)? = nil, uploadStopped: (() -> Swift.Void)? = nil, uploadError: ((Swift.String, huaga_scan3d.HGSyncError) -> Swift.Void)? = nil)
+  #endif
+  @_Concurrency.MainActor @preconcurrency public static func application(application: UIKit.UIApplication, handleEventsForBackgroundURLSession identifier: Swift.String, completionHandler: @escaping () -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency open func reset()
+  @_Concurrency.MainActor @preconcurrency public func startButtonPressed()
+  @_Concurrency.MainActor @preconcurrency public func startMeshing()
+  public enum CameraFacing {
+    case backFacing
+    case frontFacing
+    public static func == (a: huaga_scan3d.ScanViewController.CameraFacing, b: huaga_scan3d.ScanViewController.CameraFacing) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  @_Concurrency.MainActor @preconcurrency public func getCameraFacing() -> huaga_scan3d.ScanViewController.CameraFacing
+  @_Concurrency.MainActor @preconcurrency public func hasDepthSensor(facing: huaga_scan3d.ScanViewController.CameraFacing) -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public func preferDepthSensor(_ status: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public func isDepthSensorPrefered() -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public func isDepthSensorActive() -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public func initCamera()
+  @_Concurrency.MainActor @preconcurrency public func swapCameras()
+  @_Concurrency.MainActor @preconcurrency public func requestRender()
+  @_Concurrency.MainActor @preconcurrency public func addView(view: huaga_scan3d.HGView)
+  @_Concurrency.MainActor @preconcurrency public func getUIView() -> UIKit.UIView
+  @_Concurrency.MainActor @preconcurrency public func setMask(mask: UIKit.UIImage)
+  @_Concurrency.MainActor @preconcurrency public func setShowMask(_ status: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public func toggleShadingMode()
+  @_Concurrency.MainActor @preconcurrency public func setShowMapPoints(_ status: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public func setPointCloudShadingMode(_ mode: Swift.Int32)
+  @_Concurrency.MainActor @preconcurrency public func setMeshShadingMode(_ mode: Swift.Int32)
+  @_Concurrency.MainActor @preconcurrency public func setTexturedMeshShadingMode(_ mode: Swift.Int32)
+  @_Concurrency.MainActor @preconcurrency public func showEllipse(_ status: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public func useEllipse(_ status: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public func setEllipseSize(width: Swift.Float, height: Swift.Float)
+  @available(*, deprecated, message: "this method should not be used, it will be removed in the future releases")
+  @_Concurrency.MainActor @preconcurrency public func useFaceDetection(_ status: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency open func onTReady()
+  @_Concurrency.MainActor @preconcurrency open func onTLensConverged()
+  @_Concurrency.MainActor @preconcurrency open func onTLensFixed()
+  @_Concurrency.MainActor @preconcurrency open func onEvent(type: huaga_scan3d.ScanViewController.EventType, arg1: Swift.Int)
+  @_Concurrency.MainActor @preconcurrency open func switchState(newState: huaga_scan3d.HGScanState)
+  @_Concurrency.MainActor @preconcurrency open func updateProgress()
+  @_Concurrency.MainActor @preconcurrency public func getProgress() -> Swift.Float
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func getTrackerOptions() -> huaga_scan3d.HGTrackerOptions?
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func setTrackerOptions(options: huaga_scan3d.HGTrackerOptions)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func getStereoOptions() -> huaga_scan3d.HGStereoOptions?
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func setStereoOptions(options: huaga_scan3d.HGStereoOptions)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func getFusionOptions() -> huaga_scan3d.HGFusionOptions?
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func setFusionOptions(options: huaga_scan3d.HGFusionOptions)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func getMeshingOptions() -> huaga_scan3d.HGMeshingOptions?
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func setMeshingOptions(options: huaga_scan3d.HGMeshingOptions)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func getTexturingOptions() -> huaga_scan3d.HGTexturingOptions?
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func setTexturingOptions(options: huaga_scan3d.HGTexturingOptions)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency open func initializeSectionData() -> [huaga_scan3d.SettingsSectionObject]?
+  #endif
+  @_Concurrency.MainActor @preconcurrency open func handleSettingsChange(key: Swift.String, value: Any) -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public func handleSettingsChangeDone(value: Swift.Bool)
+}
+#if compiler(>=5.3) && $NonescapableTypes
+public func astTopMostViewController() -> UIKit.UIViewController?
+#endif
+extension huaga_scan3d.HGScanController.EventType : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.EventType : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.ScanState : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.ScanState : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.MeshInspectViewAngle : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.MeshInspectViewAngle : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.MeshInspectViewAngle : Swift.RawRepresentable {}
+extension huaga_scan3d.HGScanController.TrackingStatus : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.TrackingStatus : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.CameraFacing : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.CameraFacing : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.CameraLens : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.CameraLens : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.CameraResolution : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.CameraResolution : Swift.Hashable {}
+extension huaga_scan3d.HGScanController.DepthSensor : Swift.Equatable {}
+extension huaga_scan3d.HGScanController.DepthSensor : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.Tracker : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.Tracker : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.Tracker : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.Resolutions : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.Resolutions : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.Resolutions : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.Lenses : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.Lenses : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.Lenses : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.DepthSensors : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.DepthSensors : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.DepthSensors : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.StereoMethods : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.StereoMethods : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.StereoMethods : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.FusionMethods : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.FusionMethods : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.FusionMethods : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingMethods : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingMethods : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingMethods : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingResolution : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingResolution : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingResolution : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingQuality : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingQuality : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.MeshingQuality : Swift.RawRepresentable {}
+extension huaga_scan3d.HGDefaultSettings.TexturingMethods : Swift.Equatable {}
+extension huaga_scan3d.HGDefaultSettings.TexturingMethods : Swift.Hashable {}
+extension huaga_scan3d.HGDefaultSettings.TexturingMethods : Swift.RawRepresentable {}
+extension huaga_scan3d.HGFaceScanView : Swift.Sendable {}
+extension huaga_scan3d.HGFaceLandmarkOverlayRepresentable : Swift.Sendable {}
+extension huaga_scan3d.HGFootScanController.PlacementHint : Swift.Hashable {}
+extension huaga_scan3d.HGNailScanController.PlacementHint : Swift.Hashable {}
+extension huaga_scan3d.HGDepthType : Swift.Equatable {}
+extension huaga_scan3d.HGDepthType : Swift.Hashable {}
+extension huaga_scan3d.HGDepthType : Swift.RawRepresentable {}
+extension huaga_scan3d.HGTrackerOptions.Method : Swift.Equatable {}
+extension huaga_scan3d.HGTrackerOptions.Method : Swift.Hashable {}
+extension huaga_scan3d.HGTrackerOptions.Method : Swift.RawRepresentable {}
+extension huaga_scan3d.HGStereoOptions.Method : Swift.Equatable {}
+extension huaga_scan3d.HGStereoOptions.Method : Swift.Hashable {}
+extension huaga_scan3d.HGStereoOptions.Method : Swift.RawRepresentable {}
+extension huaga_scan3d.HGFusionOptions.Method : Swift.Equatable {}
+extension huaga_scan3d.HGFusionOptions.Method : Swift.Hashable {}
+extension huaga_scan3d.HGFusionOptions.Method : Swift.RawRepresentable {}
+extension huaga_scan3d.HGMeshingOptions.Method : Swift.Equatable {}
+extension huaga_scan3d.HGMeshingOptions.Method : Swift.Hashable {}
+extension huaga_scan3d.HGMeshingOptions.Method : Swift.RawRepresentable {}
+extension huaga_scan3d.HGMeshingOptions.MeshType : Swift.Equatable {}
+extension huaga_scan3d.HGMeshingOptions.MeshType : Swift.Hashable {}
+extension huaga_scan3d.HGMeshingOptions.MeshType : Swift.RawRepresentable {}
+extension huaga_scan3d.HGMeshingOptions.SimplificationQuality : Swift.Equatable {}
+extension huaga_scan3d.HGMeshingOptions.SimplificationQuality : Swift.Hashable {}
+extension huaga_scan3d.HGMeshingOptions.SimplificationQuality : Swift.RawRepresentable {}
+extension huaga_scan3d.HGTexturingOptions.Method : Swift.Equatable {}
+extension huaga_scan3d.HGTexturingOptions.Method : Swift.Hashable {}
+extension huaga_scan3d.HGTexturingOptions.Method : Swift.RawRepresentable {}
+extension huaga_scan3d.HGTexturingOptions.ImageQualityType : Swift.Equatable {}
+extension huaga_scan3d.HGTexturingOptions.ImageQualityType : Swift.Hashable {}
+extension huaga_scan3d.HGTexturingOptions.ImageQualityType : Swift.RawRepresentable {}
+extension huaga_scan3d.HGScalingOptions.ObjectType : Swift.Equatable {}
+extension huaga_scan3d.HGScalingOptions.ObjectType : Swift.Hashable {}
+extension huaga_scan3d.HGScalingOptions.ObjectType : Swift.RawRepresentable {}
+extension huaga_scan3d.HGStoreOptions.ImageFormat : Swift.Equatable {}
+extension huaga_scan3d.HGStoreOptions.ImageFormat : Swift.Hashable {}
+extension huaga_scan3d.HGStoreOptions.ImageFormat : Swift.RawRepresentable {}
+extension huaga_scan3d.HGContext.CompareFaceRegion : Swift.Equatable {}
+extension huaga_scan3d.HGContext.CompareFaceRegion : Swift.Hashable {}
+extension huaga_scan3d.HGContext.CompareFaceRegion : Swift.RawRepresentable {}
+extension huaga_scan3d.HGNavigationViewConfig : Swift.Sendable {}
+@available(iOS 13.0, *)
+extension huaga_scan3d.HGActivityIndicator : Swift.Sendable {}
+@available(iOS 13.0, *)
+extension huaga_scan3d.HGProgressBar : Swift.Sendable {}
+extension huaga_scan3d.HGDefaultSettingsView : Swift.Sendable {}
+extension huaga_scan3d.HGFaceScanController.PlacementHint : Swift.Equatable {}
+extension huaga_scan3d.HGFaceScanController.PlacementHint : Swift.Hashable {}
+extension huaga_scan3d.HGFaceScanController.FacePinchGuideKind : Swift.Equatable {}
+extension huaga_scan3d.HGFaceScanController.FacePinchGuideKind : Swift.Hashable {}
+extension huaga_scan3d.HGScanView : Swift.Sendable {}
+extension huaga_scan3d.HGScanView.SurfaceRenderMode : Swift.Equatable {}
+extension huaga_scan3d.HGScanView.SurfaceRenderMode : Swift.Hashable {}
+extension huaga_scan3d.HGScanView.Coordinator : Swift.Sendable {}
+extension huaga_scan3d.HGIndoorScanView.ColorMode : Swift.Equatable {}
+extension huaga_scan3d.HGIndoorScanView.ColorMode : Swift.Hashable {}
+extension huaga_scan3d.HGCubeView.RenderType : Swift.Equatable {}
+extension huaga_scan3d.HGCubeView.RenderType : Swift.Hashable {}
+extension huaga_scan3d.HGSettingsToggleView : Swift.Sendable {}
+extension huaga_scan3d.HGSettingsArrayEnumPickerView : Swift.Sendable {}
+extension huaga_scan3d.HGScanState : Swift.Equatable {}
+extension huaga_scan3d.HGScanState : Swift.Hashable {}
+extension huaga_scan3d.HGSyncError : Swift.Equatable {}
+extension huaga_scan3d.HGSyncError : Swift.Hashable {}
+extension huaga_scan3d.ScanViewController.EventType : Swift.Equatable {}
+extension huaga_scan3d.ScanViewController.EventType : Swift.Hashable {}
+extension huaga_scan3d.ScanViewController.CameraFacing : Swift.Equatable {}
+extension huaga_scan3d.ScanViewController.CameraFacing : Swift.Hashable {}

@@ -1,0 +1,36 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "apps/ios/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/ios
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build unsigned IPA (demo mode)
+        run: |
+          chmod +x scripts/ci-build-ipa.sh
+          ./scripts/ci-build-ipa.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MagicFace-ipa
+          path: apps/ios/MagicFace.ipa
+          retention-days: 14

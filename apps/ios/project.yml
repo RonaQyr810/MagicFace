@@ -1,0 +1,68 @@
+name: MagicFaceApp
+options:
+  bundleIdPrefix: com.magicface
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+
+packages: {}
+
+targets:
+  MagicFaceApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: MagicFaceApp
+      - path: MagicFaceApp/ScanResources
+        buildPhase: resources
+      - path: MagicFaceApp/Policies
+      - path: MagicFaceCompatibility
+      - path: MagicFaceApp/CloudAuth
+        optional: true
+      - path: Assets.xcassets
+    configFiles:
+      Debug: Config/MagicFaceScan3d.xcconfig
+      Release: Config/MagicFaceScan3d.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kitty.lixiang
+        PRODUCT_NAME: MagicFace
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_KEY_CFBundleDisplayName: 立相
+        INFOPLIST_KEY_NSCameraUsageDescription: 用于面相扫描与分析
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: 用于选择正脸照片
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: 用于自动填充你的现居地
+        ENABLE_RESOURCE_ACCESS_LOCATION: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_APIEnvironment: production
+    dependencies:
+      - framework: Vendor/Frameworks/huaga_tao.framework
+        embed: true
+      - framework: Vendor/Frameworks/huaga_scan3d.framework
+        embed: true
+    info:
+      path: MagicFaceApp/Info.plist
+      properties:
+        CFBundleDisplayName: MagicFace
+        CFBundleName: MagicFace
+        CFBundleVersion: "3"
+        UILaunchScreen: {}
+        DevAPIPort: "19877"
+        AlgoAPIPort: "8788"
+        AlgoAPIBaseURL: "http://192.168.10.157:8788"
+        DevLANHost: "$(INFOPLIST_KEY_DevLANHost)"
+        DevBonjourHost: "$(INFOPLIST_KEY_DevBonjourHost)"
+        APIEnvironment: production
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSCameraUsageDescription: 用于面相扫描与分析
+        NSPhotoLibraryUsageDescription: 用于选择正脸照片
+        NSLocationWhenInUseUsageDescription: 用于自动填充你的现居地
+
+schemes:
+  MagicFaceApp:
+    path: MagicFaceApp.xcodeproj/xcshareddata/xcschemes/MagicFaceApp.xcscheme
+    build:
+      targets:
+        MagicFaceApp: all

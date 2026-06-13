@@ -1,0 +1,9 @@
+{
+  "archetype": "powerDuel",
+  "label": "强强博弈型",
+  "chemistry": "{{label}}：双方骨量感重，{{shapeA}} 配 {{shapeB}}，是独立王国的结盟。",
+  "energyFlow": "双方输出【执行力、领地意识】，互相欣赏对方的狠劲。",
+  "goldenMoments": "目标一致时无坚不摧，能在高压环境下成为彼此最坚实的后盾。",
+  "stormMoments": "理念不合时演变成尊严拉锯战，双方欠缺柔软共情。",
+  "advice": "划疆而治：在生活、事业、财务等领域明确总司令与参谋长角色。"
+}
